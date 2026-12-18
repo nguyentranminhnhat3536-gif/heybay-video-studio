@@ -21,7 +21,7 @@ Hỏi gộp trong một tin nhắn, chỉ hỏi những gì chưa biết:
 2. **Khách hàng** xem video là ai, họ đang đau đầu chuyện gì?
 3. **Mục tiêu**: để khách nhắn tin / gọi / đặt lịch / mua ngay / nhớ thương hiệu?
 4. Có **câu chuyện thật** nào không? (khách cũ, số liệu, tình huống hay gặp, câu khách hay hỏi)
-5. Quay **ở đâu, một mình hay có người**, dài bao lâu (mặc định 45–60 giây, 9:16)?
+5. Quay **ở đâu, một mình hay có người**, dài bao lâu (mặc định **45–60 giây, ngang 16:9**; chỉ làm dọc 9:16 khi sale yêu cầu riêng)?
 
 Nếu sale trả lời mơ hồ ("viết đại đi") → tự chọn format phù hợp nhất và ghi rõ giả định ở đầu kịch bản.
 
@@ -36,19 +36,20 @@ Lưu vào thư mục video hiện tại (`<thư-mục-video>/SCRIPT.md`) theo đ
 
 - **Câu ngắn** ≤ 15 từ, mỗi câu một dòng → sale đọc teleprompter dễ, AI cắt take dễ.
 - Nói kiểu **"anh/chị" hoặc "bạn"** đúng theo `BRAND.md`; không dùng từ Hán Việt khó đọc.
-- **Không đọc số điện thoại trong lời thoại** (luật R016): lời đọc dùng câu tự nhiên kiểu "Nhắn Zalo trên màn hình để HeyBay báo giá", còn số hiện bằng chữ trên màn hình (viên Zalo/hotline).
+- **Không đọc số điện thoại trong lời thoại** (luật R016) và **tuân thủ nghiêm ngặt luật Facebook & TikTok**: trong lời thoại dùng câu trung tính kiểu *"Nhắn tin ngay cho HeyBay để được giữ chỗ và báo giá hôm nay"*, tránh nhắc thẳng *"Zalo"*, *"Facebook"*, *"chuyển khoản"*, *"lừa đảo"* trong thoại để tránh bị TikTok bóp tương tác / hạn chế phân phối.
 - **1 video = 1 ý chính = 1 CTA.** Không nhồi cả catalog.
 - Tổng lời thoại ≈ **2,5 từ/giây** (60 giây ≈ 150 từ). Ghi số từ và thời lượng ước tính.
 - Mỗi đoạn có cột: lời thoại · cảnh quay/B-roll · chữ trên màn hình (≤ 6 từ) · ghi chú diễn.
 - Số liệu, giá, khuyến mãi **chỉ lấy từ `PRODUCTS.md` hoặc từ sale** — không bịa. Thiếu thì để `[CẦN XÁC NHẬN: ...]`.
 - Cuối file: **Danh sách từ riêng** (tên sale, tên công ty, sản phẩm, thuật ngữ) — dùng cho `--vocab` khi chép lời để Whisper không nghe nhầm.
-- Cuối file: **Caption đăng bài** (2–3 câu + 3–5 hashtag) và **checklist quay**.
+- Cuối file: **2 bản Caption đăng bài** (bản Facebook có Zalo/Hotline + bản TikTok không chứa SĐT/tên nền tảng ngoài) và **checklist quay**.
 
-## Bước 4 — Tự kiểm tra rồi DỪNG chờ duyệt
+## Bước 4 — Tự kiểm tra rồi DỪNG chờ duyệt (kịch bản + storyboard)
 
 1. Chạy qua `references/compliance-checklist.md`, ghi kết quả ✅/⚠️ ở cuối `SCRIPT.md`.
-2. Đọc to trong đầu: câu nào vấp lưỡi → viết lại.
-3. **DỪNG. Gửi sale bản tóm tắt (hook đề xuất + số từ + thời lượng + các mục `[CẦN XÁC NHẬN]`) và chờ sale duyệt / sửa.** Không chuyển sang bước quay/edit khi sale chưa nói OK.
+2. Đọc to trong đầu: câu nào vấp lưỡi hoặc có nguy cơ vi phạm chính sách Facebook/TikTok → viết lại.
+3. **DỪNG lần 1 (duyệt kịch bản):** Gửi sale bản tóm tắt (hook đề xuất + số từ + thời lượng + các mục `[CẦN XÁC NHẬN]`) và chờ sale duyệt / sửa.
+4. **DỪNG lần 2 (duyệt Storyboard trước khi render — bắt buộc):** Sau khi kịch bản được duyệt, **luôn chạy `preview` để xuất ảnh Storyboard (`PREVIEW_16x9.png`) và `PREVIEW.md`** cho sale kiểm tra bố cục, chữ, hình ảnh trước khi render MP4 & xuất CapCut. Tuyệt đối không tự ý chạy `deliver` khi người dùng chưa xem và duyệt storyboard.
 
 ## Khi sale góp ý kịch bản
 
@@ -59,7 +60,8 @@ npm run learn -- --id <slug> --critique "<sale chê gì>" --rule "<luật viết
 (Nếu không chạy trong repo kit, ghi lại vào `FEEDBACK.md` của thư mục video để admin gom về.)
 
 ## Không được làm
-- Không hứa hẹn tuyệt đối ("cam kết 100%", "rẻ nhất thị trường", "chữa khỏi") trừ khi `BRAND.md` cho phép và có chứng cứ.
+- Không hứa hẹn tuyệt đối ("cam kết 100%", "rẻ nhất thị trường", "số 1", "chữa khỏi", "miễn phí 100%") trừ khi `BRAND.md` cho phép và có chứng cứ.
+- Không dùng từ khóa dễ bị Facebook/TikTok hạn chế (lừa đảo, scam, chuyển khoản gấp, kéo chuyển nền tảng "qua Zalo/Facebook" trong lời thoại TikTok).
 - Không chê đích danh đối thủ, không dùng nhạc/hình/thương hiệu của người khác.
 - Không copy lời thoại từ video mẫu — chỉ học cấu trúc (xem rule R005).
 - Không dùng emoji trong chữ trên màn hình (rule R009); caption đăng bài được dùng tối đa 2 emoji nếu `BRAND.md` cho phép.

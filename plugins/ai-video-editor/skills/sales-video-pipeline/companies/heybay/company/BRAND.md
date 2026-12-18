@@ -36,7 +36,9 @@
 - **Hiệu ứng âm thanh**: tối đa 2–4 tiếng nhẹ (đóng dấu, lật bảng…), không whoosh gắt
 
 ## Đăng bài
-- **Nền tảng chính**: Facebook Reels (fanpage "Tổng Đại Lý Vé Máy Bay Heybay"), Zalo, TikTok
+- **Định dạng ưu tiên**: Video ngang **16:9** (chỉ xuất dọc 9:16 khi sale yêu cầu riêng)
+- **Nền tảng chính**: Facebook (fanpage "Tổng Đại Lý Vé Máy Bay Heybay"), TikTok, YouTube/Zalo
 - **Hashtag cố định**: #HeyBay #VeMayBay
-- **CTA chuẩn**: "Nhắn Zalo 0365 036 006 để HeyBay báo giá và giữ chỗ cho anh/chị."
+- **CTA bản Facebook**: "Nhắn Zalo 0365 036 006 để HeyBay báo giá hôm nay và giữ chỗ 24h cho anh/chị."
+- **CTA bản TikTok (nghiêm ngặt, không kéo nền tảng ngoài)**: "Nhắn tin hoặc bình luận chặng bay để HeyBay giữ chỗ 24h và báo giá hôm nay nhé!" (tuyệt đối không đọc SĐT, không nhắc chữ "Zalo"/"Facebook" trong thoại và caption TikTok)
 - **Được dùng emoji trong caption?**: Có, tối đa 2 (không dùng trong chữ trên video)
