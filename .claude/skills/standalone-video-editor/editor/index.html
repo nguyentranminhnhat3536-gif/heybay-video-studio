@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="editor-token" content="__EDITOR_TOKEN__">
+  <title>Trình sửa video</title>
+  <link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong id="title">Trình sửa video</strong>
+      <span id="saveState" class="muted">Đang tải...</span>
+    </div>
+    <div class="group">
+      <button id="btnSave" title="Ctrl+S">Lưu</button>
+      <button id="btnUndo" title="Ctrl+Z">Hoàn tác</button>
+      <button id="btnRedo" title="Ctrl+Y">Làm lại</button>
+    </div>
+    <div class="group">
+      <label class="inline">Khung an toàn
+        <select id="safeSel">
+          <option value="off">Tắt</option>
+          <option value="tiktok">TikTok</option>
+          <option value="reels">Reels</option>
+          <option value="shorts">Shorts</option>
+        </select>
+      </label>
+      <span id="warnBadge" class="badge" hidden></span>
+      <button id="btnStyle">Học phong cách từ link</button>
+    </div>
+    <div class="group right">
+      <button id="btnExportRange" disabled title="Kéo trên thước thời gian để chọn một đoạn">Xuất đoạn đã chọn</button>
+      <button id="btnCapcut">Cài vào CapCut</button>
+      <button id="btnExport" class="primary">Xuất video</button>
+      <button id="btnQuit" class="ghost" title="Tắt máy chủ của trình sửa">Tắt trình sửa</button>
+    </div>
+  </header>
+
+  <aside id="left">
+    <h2>Danh sách câu</h2>
+    <ol id="sentences"></ol>
+  </aside>
+
+  <main id="center">
+    <div id="stageWrap">
+      <div id="stage">
+        <video id="vid" playsinline preload="auto"></video>
+        <div id="overlay"></div>
+        <div id="safeLayer"></div>
+        <div id="stageMsg" hidden></div>
+      </div>
+    </div>
+    <div id="transport">
+      <button id="btnPlay" class="icon" title="Phát / dừng (Space)" aria-label="Phát hoặc dừng"></button>
+      <span id="timeLabel" class="mono">00:00.00 / 00:00.00</span>
+      <span class="muted hint">Space: phát/dừng · Mũi tên: 1 khung hình · Shift + mũi tên: 1 giây</span>
+    </div>
+  </main>
+
+  <aside id="right">
+    <h2>Thuộc tính</h2>
+    <div id="props"></div>
+  </aside>
+
+  <section id="timeline">
+    <div id="tlTools">
+      <button id="btnAddText">Thêm chữ</button>
+      <button id="btnAddCaption">Thêm phụ đề</button>
+      <span class="sep"></span>
+      <button id="zoomOut" aria-label="Thu nhỏ">-</button>
+      <button id="zoomIn" aria-label="Phóng to">+</button>
+      <button id="zoomFit">Vừa khung</button>
+      <span class="sep"></span>
+      <span id="rangeLabel" class="muted"></span>
+      <button id="btnClearRange" hidden>Bỏ chọn đoạn</button>
+    </div>
+    <div id="tlBody">
+      <div id="laneLabels">
+        <div class="ruler-spacer"></div>
+        <div class="lane-label">Chữ</div>
+        <div class="lane-label">Phụ đề</div>
+        <div class="lane-label tall">Video</div>
+        <div class="lane-label">Đồ họa</div>
+        <div class="lane-label">Nhạc</div>
+      </div>
+      <div id="tlScroll">
+        <div id="tlInner">
+          <div id="ruler"></div>
+          <div class="lane" data-lane="texts"></div>
+          <div class="lane" data-lane="captions"></div>
+          <div class="lane tall" data-lane="clips"></div>
+          <div class="lane" data-lane="graphics"></div>
+          <div class="lane" data-lane="bgm"></div>
+          <div id="rangeBox" hidden></div>
+          <div id="playhead"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="statusbar">
+    <span id="statusText">Sẵn sàng</span>
+    <div id="progress" hidden><div id="progBar"></div></div>
+    <button id="statusAction" hidden></button>
+  </footer>
+</div>
+
+<audio id="bgmAudio" loop preload="auto"></audio>
+<div id="modal" hidden><div id="modalCard"></div></div>
+<script src="/editor.js"></script>
+</body>
+</html>

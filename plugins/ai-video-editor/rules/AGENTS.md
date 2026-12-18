@@ -1,96 +1,78 @@
-# AI Video Editor Kit — Universal Agent Instructions
+# HeyBay AI Video Studio — Hướng Dẫn Dành Cho Mọi AI Agent & Model
 
-> **Single Source of Truth**: This file defines the canonical video editing workflow for **every AI model and coding agent** (Claude Code/Desktop, Gemini CLI/Antigravity, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, Cline/Roo, OpenCode, Aider, and local/API LLMs).
-> Do **NOT** edit generated adapter files (`CLAUDE.md`, `GEMINI.md`, `.cursor/rules/*`, `.windsurf/rules/*`, `.github/copilot-instructions.md`, `.clinerules/*`, `prompts/UNIVERSAL_SYSTEM_PROMPT.md`) directly. Edit `AGENTS.md`, `rules/learned-rules.md`, or `skills/*`, then run `npm run sync`.
+Repo này là bộ công cụ viết kịch bản, dựng storyboard, render video bán hàng và xuất dự án CapCut **dành riêng cho thương hiệu HeyBay** (`heybay.vn` — Đại lý vé máy bay cấp 1 B2C).
 
-## Non-Negotiable Hard Gates
+Mọi AI model/agent (Google Antigravity, Gemini CLI, Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, Cline, ChatGPT, DeepSeek...) khi làm việc trong repo này **BẮT BUỘC** tuân thủ đúng quy trình và quy tắc bên dưới.
 
-1. **Preserve Originals**: Never modify, overwrite, or delete source footage. Keep each edit isolated inside `projects/<slug>/` (`raw/`, `work/`, `output/`).
-2. **Measure First, Never Guess**: Always run `npm run doctor` on first setup and `node scripts/video-kit.mjs probe <video>` before planning cuts, dimensions, fps, or loudness. Never fabricate timestamps or transcript text.
-3. **Step 3 — Draft Approval Gate (Duyệt bản nháp rồi mới cắt)**: After transcribing and analyzing footage, write `projects/<slug>/DRAFT-PLAN.md` and `projects/<slug>/edl.json`, then **STOP and wait for explicit user approval** before cutting or rendering (unless the user explicitly authorized autonomous end-to-end rendering upfront). Before the full render, also show a **preview** (explainer: `explainer.mjs preview` -> `PREVIEW.md` + storyboard, `approve` only after the user OKs it; timeline videos: the browser editor) and apply requested changes first (R017).
-4. **Step 5 — Revision Plan Gate (Chê cụ thể — Chưa sửa vội)**: When the user critiques a draft, write `projects/<slug>/REVISION-PLAN.md` mapping every critique to concrete changes (music mood, ducking, fade-out, timestamps, SFX, visuals) and **STOP for user approval** before re-rendering.
-5. **Step 6 — Critique-to-Skill Evolution (Ghi đúng điều đã chê)**: After a critique is resolved and confirmed, offer to persist the exact lesson via `npm run learn -- --id <slug> --critique "..." --rule "..." --check "..."` (which automatically updates `rules/learned-rules.md` and runs `npm run sync` so **every AI model** inherits the rule).
-6. **Verify Before Reporting Done (Pre-Export QA Gate)**: Probe the final MP4 (`video-kit.mjs probe --loudness`, or `heysoft-editorial.mjs qa` for HEYSOFT), verify `30.00 fps`, `yuv420p`, `bt709` color tags, `-14 LUFS`, `True Peak <= -1.0 dBTP`, generate and visually inspect a contact sheet (`video-kit.mjs contact-sheet`), and explicitly disclose any unchecked modality (e.g., audio listening). Never export to `SẢN PHẨM/` until QA passes.
-7. **Strict Multi-Company Isolation (`heybay` vs `heysoft` — R020)**: Check `CONG-TY.txt` (`skills/sales-video-pipeline/COMPANIES.md`) before reading any brand profile or style. Load ONLY `companies/heybay/` OR `companies/heysoft/` — never mix styles, colors, logos, vocabularies, or compliance rules between HeyBay and HeySoft.
+---
 
-## The 6-Step AI Video Editing Workflow
+## 1. Quy tắc bắt buộc của HeyBay & Tuân thủ Facebook / TikTok
 
-| Step | Vietnamese / Short Name | Goal & Output | Tool / Skill |
-| :--- | :--- | :--- | :--- |
-| **0** | Preflight | Check Node, FFmpeg, HyperFrames, Chrome, ASR, RAM | `npm run doctor` |
-| **1** | **Brief (Ghi việc)** | Init project, probe source, extract audio & transcribe | `video-kit.mjs init-project`, `probe`, `transcribe` |
-| **2** | **Standards (Tiêu chuẩn)** | Lock criteria (aspect, duration, pacing, BGM, captions) in `BRIEF.md` | `rules/quality-standards.md` |
-| **3** | **Draft Plan (Bản nháp)** | Detect silences/topics, author `DRAFT-PLAN.md` + `edl.json` -> **WAIT FOR APPROVAL** | `video-kit.mjs detect-silences`, `skills/video-editor` |
-| **4** | **Reference & Render (Video mẫu)** | Reverse-engineer reference style (mechanics only) + render via **FFmpeg** or **HyperFrames** | `skills/reference-analyzer`, `skills/hyperframes-studio` |
-| **5** | **Concrete Critique (Chê cụ thể)** | Draft `REVISION-PLAN.md` -> **WAIT FOR APPROVAL** -> polish audio/visuals & re-verify | `skills/audio-polish`, `video-kit.mjs mix-audio` |
-| **6** | **Package Skill (Đóng gói Skill)** | Save confirmed critique into `rules/learned-rules.md` and sync all AI adapters | `npm run learn`, `skills/skill-evolver` |
+1. **Chỉ làm cho HeyBay:** Đọc hồ sơ thương hiệu tại `skills/sales-video-pipeline/companies/heybay/company/BRAND.md`, `PRODUCTS.md`, `TEAM.md`.
+2. **Ưu tiên mặc định video ngang `16:9` (1920×1080):** Cả 2 style mẫu (`1-tieu-pham-tin-nhan`, `2-dung-hay-sai`) đều mặc định `aspects: ["16:9"]`. Chỉ xuất dọc `9:16` khi sale yêu cầu riêng.
+3. **Tuân thủ nghiêm ngặt luật Facebook & TikTok (tuyệt đối không vi phạm):**
+   - **Cấm** nói giá vé cố định (thay bằng *"nhắn để báo giá hôm nay"*).
+   - **Cấm** từ khẳng định tuyệt đối: `"100%"`, `"cam kết 100%"`, `"rẻ nhất"`, `"số 1"`, `"duy nhất"`, `"miễn phí 100%"`.
+   - **Cấm** từ khóa nhạy cảm / kích động sợ hãi: `"lừa đảo"`, `"scam"`, `"chuyển khoản gấp"`, `"cảnh báo khẩn"`.
+   - **Cấm** chê hoặc nêu tên đại lý đối thủ; không dùng logo hãng bay làm hình chính.
+   - **Cấm** đọc số điện thoại thành tiếng trong lời thoại (luật R016).
+   - **Tách 2 bản CTA & Caption:**
+     - **Bản Facebook:** Có thể ghi `Zalo/Hotline: 0365 036 006`.
+     - **Bản TikTok:** Tuyệt đối **không** đọc SĐT và **không** nhắc tên nền tảng ngoài (`Zalo`, `Facebook`, `link bio`) trong lời thoại lẫn caption — chỉ dùng *"nhắn tin hoặc bình luận chặng bay để HeyBay giữ chỗ 24h và báo giá hôm nay"*.
+4. **Đồ họa & âm thanh:**
+   - Không dùng emoji trên chữ hiển thị trong video (R009); chữ hiển thị ngắn gọn, đủ dấu tiếng Việt.
+   - Giữ màu gốc ảnh nền (`bgOverlay: "neutral"`, R012).
+   - Âm lượng trộn chuẩn phát sóng (~`-14 LUFS`, đỉnh `-1 dBFS`).
 
-## Deterministic CLI Toolkit (`scripts/video-kit.mjs`)
+---
 
-Prefer calling the verified CLI commands (or equivalent MCP server tools from `mcp/server.mjs`) with `--json` output rather than hand-crafting brittle FFmpeg filtergraphs:
+## 2. Quy trình 4 bước & 2 Cổng Duyệt Bắt Buộc (KHÔNG ĐƯỢC BỎ QUA)
 
+### Bước 1 — Viết kịch bản (`/viet-kich-ban` → `skills/sales-script-writer/SKILL.md`)
+- Phỏng vấn nhanh sale 2–3 câu nếu chưa đủ ý (chặng bay/chủ đề, nỗi đau khách hàng, style muốn chọn).
+- Đề xuất **3 phương án Hook** (≤ 12 từ, đọc trong 3 giây đầu).
+- Viết kịch bản ngắn gọn (≤ 15 từ/câu, tự nhiên như tư vấn thật), chạy qua `skills/sales-script-writer/references/compliance-checklist.md`.
+- **CỔNG DUYỆT 1 (DỪNG):** Gửi kịch bản + 2 bản Caption (Facebook / TikTok) cho người dùng duyệt trước khi dựng hình.
+
+### Bước 2 — Tạo Storyboard xem trước (`preview`)
+- Tạo file `NOI-DUNG.json` theo mẫu trong `skills/sales-video-pipeline/companies/heybay/styles/` (mặc định `"aspects": ["16:9"]`).
+- Chạy kiểm tra & dựng Storyboard:
+  ```bash
+  node skills/standalone-video-editor/scripts/explainer.mjs validate NOI-DUNG.json
+  node skills/standalone-video-editor/scripts/explainer.mjs preview NOI-DUNG.json --no-whisper --aspect 16:9
+  ```
+- **CỔNG DUYỆT 2 (BẮT BUỘC — R017):** Gửi ảnh bảng phân cảnh **`PREVIEW_16x9.png`** và nội dung **`PREVIEW.md`** cho người dùng kiểm tra bố cục, chữ, hình ảnh. **Tuyệt đối KHÔNG chạy `approve` hoặc `deliver` khi người dùng chưa xem và xác nhận duyệt Storyboard.**
+
+### Bước 3 — Render MP4 16:9 & Xuất dự án CapCut PC (`approve` + `deliver`)
+Chỉ chạy sau khi người dùng nói duyệt Storyboard:
 ```bash
-npm run doctor -- --json
-node scripts/video-kit.mjs init-project <slug> --source <video> [--ref <ref-video>]
-node scripts/video-kit.mjs probe <video> --json [--loudness]
-node scripts/video-kit.mjs extract-audio <video> --out <audio.wav>
-node scripts/video-kit.mjs transcribe <media> --provider auto --lang vi --vocab "Brand, Names" --out-dir <dir>
-node scripts/video-kit.mjs detect-silences <media> --out <edl.json> --json
-node scripts/video-kit.mjs sync-multicam <camA.mp4> <camB.mp4> --json
-node scripts/video-kit.mjs select-takes <video> --lang vi --vocab "Brand, Names" --out <edl.json>
-node scripts/video-kit.mjs match-color <camB.mp4> --ref <camA.mp4> --out <camB-matched.mp4>
-node scripts/video-kit.mjs analyze-ref <ref-video> --out-dir <dir> --json
-node scripts/video-kit.mjs cut <video> --edl <edl.json> --out <cut.mp4> [--dry-run]
-node scripts/video-kit.mjs mix-audio <video> --bgm <music.mp3> --duck --fade-out 1.5 --lufs -14 --out <mixed.mp4>
-node scripts/video-kit.mjs caption <video> --srt <subs.srt> --aspect 9:16 --out <captioned.mp4>
-node scripts/video-kit.mjs export <video> --preset reels --out <final.mp4>
-node scripts/video-kit.mjs export-capcut --video <raw.mp4> --edl <edl.json> [--secondary-video <cam2.mp4> --secondary-offset <sec>] --bgm <bgm.mp3> --srt <subs.srt> --out <capcut-project-dir> [--install-capcut]
-node scripts/video-kit.mjs install-capcut <capcut-project-dir> [--capcut-root <dir>]
-node scripts/video-kit.mjs package-handoff <slug> [--out <dir>] [--name <pkg-name>] [--zip] --json
-npm run pack:sales
-npm run pack:vps
-npm run vps:init
-node scripts/video-kit.mjs contact-sheet <video> --tiles 3x2 --out <qa-sheet.png>
-node scripts/video-kit.mjs studio-list | studio-show <slug> | studio-voice <slug> | studio-render <slug> | studio-capcut <slug>
+node skills/standalone-video-editor/scripts/explainer.mjs approve NOI-DUNG.json --note "User approved storyboard"
+node skills/standalone-video-editor/scripts/explainer.mjs deliver NOI-DUNG.json --no-whisper --aspect 16:9 --workers 2
 ```
+Thành phẩm bắt buộc gồm:
+- Video **MP4 16:9 Full HD** (`*_16x9.mp4`) + ảnh bìa (`cover_16x9.jpg`) + ảnh kiểm định (`qa-sheet_16x9.png`).
+- **Thư mục dự án CapCut PC chỉnh sửa từng lớp** (`CapCut_*_16x9/`, tách 5 track: *Video chính, Phụ đề, Nhạc nền, Giọng đọc, Tiếng động*) + nén `.zip` nếu gửi online.
+- Phụ đề `.srt` và file `CAPTION.txt` (2 bản Facebook & TikTok).
 
-For animated motion graphics, kinetic typography, word-synced animated captions, and multi-scene compositions, use **HyperFrames**:
+### Bước 4 — Giao hàng
+- Nếu đang chạy trên Cloud VM có kết nối Google Drive (`gdrive`), tải MP4 + CapCut `.zip` + Storyboard lên thư mục Google Drive của team HeyBay để sale mở xem và tải về trực tiếp.
 
-```bash
-npx hyperframes doctor
-npx hyperframes init <dir> --non-interactive
-npx hyperframes lint <dir>
-npx hyperframes preview <dir>
-npx hyperframes render <dir> --quality draft --workers 1 --output <draft.mp4>
-```
+---
 
-## Available Skills (`skills/` & `.agents/skills/`)
-
-### 8 Basic Vietnamese Sales Slash Commands (`/` shortcuts for non-technical Sales)
-- `/help` (`skills/help`, Vietnamese alias `/tro-giup` in `skills/tro-giup`) — Quick Vietnamese guide for Sales: the commands, the 6-step flow, the folders, handy phrases and company rules; answers a specific question when one is given. (In the terminal CLI `/help` is Claude Code's built-in, so `/tro-giup` is the always-available name.)
-- `/chon-style` (`skills/chon-style`) — Show Sales the approved style demos for their locked company (`CONG-TY.txt`: HeyBay `1. Tiểu phẩm tin nhắn`, `2. Đúng hay Sai` | HeySoft `1. Editorial Chuyên Gia ERP`, `2. Editorial Đồ Họa Fanpage`) and let them pick BEFORE scripting/editing (`skills/sales-video-pipeline/companies/<id>/styles/`).
-- `/lam-video` (`skills/lam-video`) — End-to-end Sales video creation (from `SOURCE/` footage OR zero-input auto-research).
-- `/viet-kich-ban` (`skills/viet-kich-ban`) — Fast 30–60s Vietnamese sales script writer with 3s hooks & teleprompter lines.
-- `/tim-tai-nguyen` (`skills/tim-tai-nguyen`) — Auto-research verified stats, glowing proof cards, and natural-color B-roll into `Cảnh trám hoặc hình ảnh minh họa/`.
-- `/sua-video` (`skills/sua-video`) — Concrete critique revision gate (`REVISION-PLAN.md`) + 9:16 ↔ 16:9 adaptation.
-- `/mo-capcut` (`skills/mo-capcut`) — Safe cross-machine CapCut PC multi-track export & 1-click install (`MO-TRONG-CAPCUT.bat`, stale cache cleanup, `root_meta_info.json`).
-- `/dong-goi-sale` (`skills/dong-goi-sale`) — Package 3 canonical folders (`SOURCE`, `Cảnh trám hoặc hình ảnh minh họa`, `SẢN PHẨM`) + UTF-8 `.zip` handoff.
-
-### 9 Core Production Skills
-Load the relevant `SKILL.md` on demand:
-- `auto-asset-researcher` — **Automatic zero-input resource researcher**: when the user does not provide footage/images, automatically audits brand website colors/USPs, verifies factual sources, captures ad-free proof screenshots (rounded glowing PNG cards), and sources commercial-free natural-color B-roll & filler cutaways.
-- `sales-video-pipeline` — End-to-end 3-folder Sales video workflow (`SOURCE/`, `Cảnh trám hoặc hình ảnh minh họa/`, `SẢN PHẨM/`) with company brand/product profiles and portable Sales kit packaging (`npm run pack:sales`, see `docs/ADMIN-ROLLOUT.md`). `SOURCE/` = sale's original input only (read-only); `SẢN PHẨM/` = every deliverable incl. CapCut project + `MO-TRONG-CAPCUT.bat`.
-- `sales-script-writer` — High-converting short-form Vietnamese sales script writer (9 formats incl. funny edutainment ones: chat skit, true/false quiz, customer types; 3-second hooks, compliance checklist, teleprompter lines).
-- `standalone-video-editor` — **Zero-software-connection universal skill** (Claude Code + CapCut Desktop + HyperFrames + Whisper.cpp + FFmpeg; bundles portable zero-dependency `scripts/standalone-video-edit.mjs` so ANY AI can edit videos in any folder without starting Studio). Also ships the **explainer template** (`scripts/explainer.mjs`, `explainer/`): editable `NOI-DUNG.json` -> 9:16/16:9 MP4 + CapCut + word-aligned captions + browser editor; scene types incl. `point` (proof/compare cards with glow).
-- `video-editor` — Full 6-step end-to-end editing workflow and gate enforcement.
-- `reference-analyzer` — Reverse-engineer a reference video's pacing, scene cuts, visual layout, and sound structure.
-- `hyperframes-studio` — Author, lint, preview, and deterministically render HTML+CSS+GSAP videos via HyperFrames.
-- `audio-polish` — Voice normalization, upbeat BGM selection, sidechain ducking, 1.5s fade-out, and restrained real foley SFX.
-- `skill-evolver` — Turn Step 5 critiques into atomic, deduplicated rules synced across every AI model.
-
-## Always Read Before Editing
-- Default standards: `rules/quality-standards.md`
-- Active learned rules (Step 6 memory): `rules/learned-rules.md`
+## 3. Ghi chú kỹ thuật cho môi trường Cloud / Local
+- Chạy `npm run doctor` để kiểm tra môi trường (`node >= 20`, `ffmpeg`, `google-chrome`, `edge-tts`).
+- Trên máy ảo Linux (VD: Antigravity Cloud VM) nếu thiếu `ffmpeg` hoặc `edge-tts`:
+  ```bash
+  sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+  pip install -q edge-tts
+  ```
+- Danh sách skill chính nằm ở `skills/` (và đã được đồng bộ sang `.agents/skills/`, `.claude/skills/`, `plugins/ai-video-editor/skills/`):
+  - `/viet-kich-ban` — Viết kịch bản bán hàng nhanh chuẩn HeyBay & FB/TikTok
+  - `/chon-style` — Chọn style mẫu HeyBay (Style 1 Tiểu phẩm tin nhắn / Style 2 Đúng hay Sai)
+  - `/lam-video` — Chạy trọn quy trình từ ý tưởng → Storyboard → MP4 16:9 + CapCut
+  - `/sua-video` — Sửa từng cảnh theo góp ý hoặc đổi tỷ lệ
+  - `/mo-capcut` — Xuất & mở dự án CapCut PC
+  - `/tim-tai-nguyen` — Tìm ảnh nền & số liệu có nguồn kiểm chứng
 
 ---
 

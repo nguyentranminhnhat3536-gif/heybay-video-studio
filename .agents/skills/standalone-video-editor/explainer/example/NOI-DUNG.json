@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "slug": "heybay-visa-qua-canh",
+  "aspects": [
+    "9:16",
+    "16:9"
+  ],
+  "brand": {
+    "primary": "#32B67A",
+    "button": "#2F9E1F",
+    "primaryLight": "#6FDCA5",
+    "bgDark": "#081526",
+    "fontHeading": "Montserrat",
+    "fontBody": "Be Vietnam Pro",
+    "logo": "assets/logo-web.png",
+    "hotline": "0365 036 006",
+    "source": "https://heybay.vn",
+    "bgOverlay": "brand"
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+8%",
+    "vocab": [
+      "Heybay",
+      "visa",
+      "hotline",
+      "Canada"
+    ]
+  },
+  "music": {
+    "file": "auto",
+    "volume": 0.55,
+    "duck": true,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    {
+      "scene": "s01",
+      "at": "stamp",
+      "file": "auto-thump",
+      "volume": 0.5
+    }
+  ],
+  "captions": {
+    "highlight": [
+      "visa quá cảnh",
+      "từ chối",
+      "Mỹ",
+      "Anh",
+      "Canada",
+      "48 giờ",
+      "lấy hành lý",
+      "đổi sân bay",
+      "Heybay",
+      "0365 036 006",
+      "không đúng"
+    ]
+  },
+  "post": {
+    "caption": [
+      "Quá cảnh vài tiếng, không ra khỏi sân bay vẫn có thể cần visa.",
+      "Mỹ, Anh, Canada là 3 điểm quá cảnh người Việt hay bị vướng nhất. Gửi lịch bay cho Heybay để được kiểm tra trước khi đặt vé.",
+      "Hotline: 0365 036 006",
+      "",
+      "#Heybay #VeMayBay #VisaQuaCanh #DuLichQuocTe"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook-board",
+      "kicker": "Bay quốc tế có nối chuyến?",
+      "voice": "Quá cảnh vài tiếng, không bước ra khỏi sân bay. Vậy mà vẫn bị từ chối lên máy bay.",
+      "bg": {
+        "file": "assets/bg-s01.jpg",
+        "pos916": "50% 50%",
+        "pos169": "50% 35%",
+        "bw": false
+      },
+      "board": {
+        "head": [
+          "CHUYẾN BAY",
+          "TRẠNG THÁI"
+        ],
+        "rows": [
+          [
+            "SGN › LHR › YYZ",
+            "TRANSIT 3H"
+          ],
+          [
+            "Ở LẠI KHU QUÁ CẢNH",
+            "KHÔNG NHẬP CẢNH"
+          ]
+        ]
+      },
+      "stamp": {
+        "text": "TỪ CHỐI LÊN MÁY BAY",
+        "showAt": "từ chối"
+      }
+    },
+    {
+      "id": "s02",
+      "type": "myth-fact",
+      "title": "Không nhập cảnh\n= không cần visa?",
+      "voice": "Nhiều người nghĩ: không nhập cảnh thì không cần visa. Điều này không đúng với một số nước.",
+      "bg": {
+        "file": "assets/bg-s02.jpg",
+        "pos916": "50% 50%",
+        "pos169": "50% 55%",
+        "bw": true
+      },
+      "myth": {
+        "tag": "NHIỀU NGƯỜI NGHĨ",
+        "text": "Không ra khỏi sân bay thì không cần visa",
+        "strikeAt": "Điều này"
+      },
+      "fact": {
+        "tag": "THỰC TẾ",
+        "text": "Một số nước **vẫn yêu cầu** visa quá cảnh",
+        "showAt": "không đúng"
+      }
+    },
+    {
+      "id": "s03",
+      "type": "route",
+      "title": "Visa quá cảnh là gì?",
+      "voice": "Visa quá cảnh là giấy phép để bạn đi qua một nước trên đường tới điểm đến cuối cùng. Có nước yêu cầu, kể cả khi bạn chỉ ngồi chờ trong khu quá cảnh.",
+      "bg": {
+        "file": "assets/bg-s03.jpg",
+        "pos916": "50% 60%",
+        "pos169": "50% 65%",
+        "bw": false
+      },
+      "labels": {
+        "start": "VIỆT NAM",
+        "mid": "SÂN BAY QUÁ CẢNH",
+        "end": "ĐIỂM ĐẾN"
+      },
+      "chip": {
+        "text": "cần visa quá cảnh",
+        "showAt": "Có nước yêu cầu"
+      },
+      "fly": {
+        "startAt": "",
+        "endAt": ""
+      }
+    },
+    {
+      "id": "s04",
+      "type": "card",
+      "kicker": "Quá cảnh tại",
+      "voice": "Ví dụ, quá cảnh tại Mỹ: hộ chiếu Việt Nam cần visa quá cảnh, hoặc visa Mỹ còn hạn.",
+      "bg": {
+        "file": "assets/bg-s04.jpg",
+        "pos916": "35% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "name": "MỸ",
+      "watermark": "US",
+      "counter": "1/3",
+      "chip": {
+        "text": "CẦN VISA",
+        "showAt": "hộ chiếu"
+      },
+      "line1": "Hộ chiếu Việt Nam",
+      "line2": "Cần visa quá cảnh hoặc visa Mỹ còn hạn",
+      "linesAt": "hộ chiếu +0.4",
+      "badge": {
+        "text": "",
+        "showAt": ""
+      }
+    },
+    {
+      "id": "s05",
+      "type": "card",
+      "kicker": "Quá cảnh tại",
+      "voice": "Quá cảnh tại Anh: hộ chiếu phổ thông Việt Nam cần visa quá cảnh sân bay, dù không qua cửa nhập cảnh. Một số trường hợp được miễn.",
+      "bg": {
+        "file": "assets/bg-s04.jpg",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "name": "ANH",
+      "watermark": "UK",
+      "counter": "2/3",
+      "chip": {
+        "text": "CẦN VISA",
+        "showAt": "hộ chiếu"
+      },
+      "line1": "Hộ chiếu phổ thông Việt Nam",
+      "line2": "Cần visa quá cảnh sân bay, dù không qua cửa nhập cảnh",
+      "linesAt": "hộ chiếu +0.4",
+      "badge": {
+        "text": "",
+        "showAt": ""
+      }
+    },
+    {
+      "id": "s06",
+      "type": "card",
+      "kicker": "Quá cảnh tại",
+      "voice": "Nối chuyến qua Canada dưới bốn mươi tám giờ: cũng cần visa quá cảnh, trừ vài trường hợp đặc biệt.",
+      "captionOverrides": [
+        {
+          "say": "bốn mươi tám",
+          "show": "48"
+        }
+      ],
+      "bg": {
+        "file": "assets/bg-s04.jpg",
+        "pos916": "65% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "name": "CANADA",
+      "watermark": "CA",
+      "counter": "3/3",
+      "chip": {
+        "text": "CẦN VISA",
+        "showAt": "cũng cần visa"
+      },
+      "line1": "Nối chuyến dưới 48 giờ",
+      "line2": "Cần visa quá cảnh, trừ vài trường hợp đặc biệt",
+      "linesAt": "cũng cần visa +0.4",
+      "badge": {
+        "text": "48H",
+        "showAt": "dưới bốn mươi tám"
+      }
+    },
+    {
+      "id": "s07",
+      "type": "rule",
+      "title": "Mẹo nhớ nhanh",
+      "voice": "Mẹo nhớ nhanh: nếu phải lấy hành lý hoặc đổi sân bay, bạn đang nhập cảnh nước đó, và cần visa của nước đó.",
+      "bg": {
+        "file": "assets/bg-s07.jpg",
+        "pos916": "30% 50%",
+        "pos169": "8% 50%",
+        "bw": false,
+        "extra169": "width:170%;left:-4%"
+      },
+      "tiles": [
+        {
+          "icon": "suitcase",
+          "text": "Lấy hành lý",
+          "showAt": "lấy hành lý"
+        },
+        {
+          "icon": "swap",
+          "text": "Đổi sân bay",
+          "showAt": "đổi sân bay"
+        }
+      ],
+      "or": {
+        "text": "hoặc",
+        "showAt": "hoặc"
+      },
+      "result": {
+        "text": "= NHẬP CẢNH",
+        "sub": "cần visa của nước đó",
+        "showAt": "bạn đang nhập cảnh"
+      }
+    },
+    {
+      "id": "s08",
+      "type": "cta",
+      "voice": "Chưa chắc hành trình của mình cần gì? Gửi lịch bay cho Heybay, Heybay kiểm tra giúp bạn trước khi đặt vé. Hotline: không ba sáu, năm không ba, sáu không không sáu.",
+      "captionOverrides": [
+        {
+          "say": "Hotline không ba sáu năm không ba sáu không không sáu",
+          "show": "Hotline 0365 036 006"
+        }
+      ],
+      "bg": {
+        "file": "assets/bg-s08.jpg",
+        "pos916": "62% 50%",
+        "pos169": "50% 60%",
+        "bw": false
+      },
+      "logo": "",
+      "sub": "Tổng đại lý vé máy bay",
+      "question": "Chưa chắc hành trình\ncần visa gì?",
+      "button": {
+        "text": "Gửi lịch bay cho Heybay",
+        "showAt": "Gửi lịch bay"
+      },
+      "hotline": {
+        "label": "HOTLINE",
+        "number": "",
+        "showAt": "Hotline"
+      }
+    }
+  ]
+}

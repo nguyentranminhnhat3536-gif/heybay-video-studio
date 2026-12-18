@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "slug": "mau-tieu-pham-tin-nhan",
+  "title": "Mẫu style 1 — Tiểu phẩm tin nhắn (ví dụ: vé Tết 2027)",
+  "aspects": [
+    "16:9"
+  ],
+  "theme": "pop",
+  "brand": {
+    "primary": "#32B67A",
+    "button": "#2F9E1F",
+    "primaryLight": "#7FD8A8",
+    "bgDark": "#0A261B",
+    "danger": "#EF4444",
+    "fontHeading": "Montserrat",
+    "fontBody": "Be Vietnam Pro",
+    "logo": "assets/logo.png",
+    "hotline": "0365 036 006",
+    "source": "https://heybay.vn",
+    "bar": {
+      "enabled": true,
+      "tagline": "Săn vé rẻ, bay thật dễ · Hỗ trợ 0h–24h",
+      "right": "Zalo 0365 036 006",
+      "style": "zalo"
+    },
+    "bgOverlay": "neutral"
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+8%",
+    "vocab": [
+      "HeyBay",
+      "OTP",
+      "mã đặt chỗ",
+      "giao thừa",
+      "tháng Chạp"
+    ]
+  },
+  "cast": {
+    "khach": {
+      "name": "Anh Tuấn",
+      "voice": "vi-VN-NamMinhNeural",
+      "rate": "+6%",
+      "pitch": "+0Hz",
+      "side": "right",
+      "avatar": "AT"
+    },
+    "heybay": {
+      "name": "HeyBay",
+      "voice": "vi-VN-HoaiMyNeural",
+      "rate": "+8%",
+      "pitch": "+0Hz",
+      "side": "left",
+      "avatar": "logo"
+    }
+  },
+  "music": {
+    "file": "auto",
+    "volume": 0.5,
+    "duck": true,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    {
+      "scene": "s01",
+      "at": "line1",
+      "file": "auto-pop",
+      "volume": 0.2
+    },
+    {
+      "scene": "s01",
+      "at": "line2",
+      "file": "auto-pop",
+      "volume": 0.2
+    },
+    {
+      "scene": "s01",
+      "at": "react1",
+      "file": "auto-scratch",
+      "volume": 0.4
+    },
+    {
+      "scene": "s01",
+      "at": "react2",
+      "file": "auto-ding",
+      "volume": 0.35
+    },
+    {
+      "scene": "s01",
+      "at": "react3",
+      "file": "auto-pop",
+      "volume": 0.35
+    },
+    {
+      "scene": "s01",
+      "at": "line12",
+      "file": "auto-pop",
+      "volume": 0.2
+    }
+  ],
+  "captions": {
+    "highlight": [
+      "30 Tết",
+      "29 Tết",
+      "2 giờ sáng",
+      "OTP",
+      "mã đặt chỗ",
+      "tháng 8",
+      "HeyBay",
+      "24 giờ",
+      "Zalo"
+    ]
+  },
+  "cover": {
+    "at": 4.5
+  },
+  "post": {
+    "caption": [
+      "23:58, ngày 28 Tết: \"Em ơi còn vé ngày 30 Tết không?\" — mà năm nay làm gì có 30 Tết!",
+      "Xem hết để biết mẹo săn vé Tết 2027. Cần giữ chỗ 24 giờ, nhắn HeyBay.",
+      "Zalo/Hotline: 0365 036 006",
+      "",
+      "#HeyBay #VeMayBay #VeTet2027"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "chat",
+      "header": "HeyBay · Vé máy bay",
+      "status": "đang hoạt động",
+      "clock": "23:58",
+      "dayLabel": "28 Tết",
+      "bg": {
+        "file": "assets/bg-chat.jpg",
+        "pos916": "50% 45%",
+        "pos169": "50% 42%",
+        "bw": false
+      },
+      "lines": [
+        {
+          "who": "khach",
+          "say": "Em ơi, còn vé về quê ngày ba mươi Tết không em?",
+          "text": "Em ơi, còn vé về quê ngày 30 Tết không em?"
+        },
+        {
+          "who": "heybay",
+          "say": "Dạ, năm nay không có ngày ba mươi Tết ạ.",
+          "text": "Dạ, năm nay không có ngày 30 Tết ạ."
+        },
+        {
+          "who": "khach",
+          "say": "Ủa? Tết bị bớt một ngày hả em?",
+          "react": {
+            "text": "ỦA?!",
+            "style": "shake"
+          }
+        },
+        {
+          "who": "heybay",
+          "say": "Dạ Tết vẫn đủ, chỉ tháng Chạp thiếu ngày thôi. Giao thừa là tối hai mươi chín ạ.",
+          "text": "Dạ Tết vẫn đủ, chỉ tháng Chạp thiếu ngày thôi. Giao thừa là tối 29 ạ.",
+          "fact": {
+            "text": "Tháng Chạp năm Bính Ngọ chỉ có 29 ngày: giao thừa là tối 29 Tết, thứ Sáu 05/02/2027.",
+            "source": "Lịch nghỉ Tết 2027 · Bộ Nội vụ"
+          }
+        },
+        {
+          "who": "khach",
+          "say": "Thôi chuyến nào cũng được, miễn về kịp!"
+        },
+        {
+          "who": "heybay",
+          "say": "Dạ còn chuyến hai giờ sáng ạ.",
+          "text": "Dạ còn chuyến 2 giờ sáng ạ."
+        },
+        {
+          "who": "khach",
+          "say": "Hai giờ sáng?",
+          "text": "2 giờ SÁNG?!",
+          "react": {
+            "text": "2 GIỜ SÁNG?!",
+            "style": "zoom"
+          }
+        },
+        {
+          "who": "heybay",
+          "say": "Dạ, ngày cao điểm có thêm nhiều chuyến đêm. Ngủ một giấc là tới quê anh ơi!",
+          "fact": {
+            "text": "Ngày cao điểm Tết, chuyến cất cánh từ 21h đến 5h sáng được tăng cường, khoảng 17% số chuyến.",
+            "source": "Vietnam Airlines · 20/08/2026"
+          }
+        },
+        {
+          "who": "khach",
+          "say": "Mà trên mạng có người bán rẻ nửa giá, kêu chuyển khoản liền nè."
+        },
+        {
+          "who": "heybay",
+          "say": "Anh khoan! Đừng đọc mã OTP cho ai, tự tra mã đặt chỗ trên trang của hãng nha anh.",
+          "react": {
+            "text": "KHOAN!",
+            "style": "pop"
+          },
+          "fact": {
+            "text": "Không tin ảnh vé gửi qua chat; tự nhập mã đặt chỗ trên trang chính thức của hãng để xác minh.",
+            "source": "Công an tỉnh Quảng Ninh · 08/01/2026"
+          }
+        },
+        {
+          "who": "khach",
+          "say": "Năm sau anh đặt sớm!"
+        },
+        {
+          "who": "heybay",
+          "say": "Dạ, vé Tết năm nay mở bán từ tháng Tám lận anh.",
+          "text": "Dạ, vé Tết năm nay mở bán từ tháng 8 lận anh.",
+          "fact": {
+            "text": "Vietnam Airlines Group mở bán vé Tết Đinh Mùi 2027 từ 25/08/2026.",
+            "source": "Vietnam Airlines · 20/08/2026"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "cta",
+      "speaker": "heybay",
+      "voice": "Đừng đợi hai mươi tám Tết mới nhắn nha anh chị. HeyBay giữ chỗ miễn phí hai mươi bốn giờ, nhắn Zalo trên màn hình để được báo giá hôm nay.",
+      "captionOverrides": [
+        {
+          "say": "hai mươi tám Tết",
+          "show": "28 Tết"
+        },
+        {
+          "say": "hai mươi bốn giờ",
+          "show": "24 giờ"
+        }
+      ],
+      "bg": {
+        "file": "assets/bg-cta.jpg",
+        "pos916": "38% 50%",
+        "pos169": "50% 40%",
+        "bw": false
+      },
+      "logo": "",
+      "sub": "Săn vé rẻ, bay thật dễ",
+      "question": "Đừng đợi 28 Tết\nmới nhắn!",
+      "button": {
+        "text": "Nhắn HeyBay giữ chỗ",
+        "showAt": "nhắn Zalo"
+      },
+      "hotline": {
+        "label": "ZALO / HOTLINE",
+        "number": "",
+        "showAt": "trên màn hình"
+      }
+    }
+  ]
+}
