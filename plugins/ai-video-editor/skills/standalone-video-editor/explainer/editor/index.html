@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="token" content="__TOKEN__"/>
+<title>Trình sửa video giải thích</title>
+<link rel="stylesheet" href="/editor.css"/>
+</head>
+<body>
+<header id="top">
+  <strong id="title">Trình sửa video giải thích</strong>
+  <span id="dirty" class="muted"></span>
+  <span class="grow"></span>
+  <button id="btnUndo" title="Ctrl+Z">Hoàn tác</button>
+  <button id="btnRedo" title="Ctrl+Y">Làm lại</button>
+  <span class="seg"><button id="asp916" class="on">9:16</button><button id="asp169">16:9</button></span>
+  <label class="chk"><input type="checkbox" id="safe"/> Khung an toàn</label>
+  <button id="btnSave" class="primary" title="Ctrl+S">Lưu</button>
+  <button id="btnExport">Xuất video</button>
+</header>
+<div id="errors" hidden></div>
+<main>
+  <aside id="left">
+    <div class="sectionTitle">Các cảnh</div>
+    <div id="sceneList"></div>
+    <div class="row">
+      <select id="addType"></select>
+      <button id="btnAdd">Thêm cảnh</button>
+    </div>
+    <button id="btnBrand" class="wide">Thương hiệu, giọng, nhạc</button>
+  </aside>
+  <section id="center">
+    <div id="stage"><div id="frameWrap"><iframe id="frame" title="Xem trước"></iframe><div id="safeOverlay" hidden></div></div></div>
+    <div id="transport">
+      <button id="btnPlay">Phát</button>
+      <input type="range" id="seek" min="0" max="100" step="0.01" value="0"/>
+      <span id="time">0:00 / 0:00</span>
+      <span id="audioNote" class="muted"></span>
+    </div>
+    <div id="timeline" title="Bấm để tua"></div>
+  </section>
+  <aside id="right"><div id="form"></div></aside>
+</main>
+<div id="jobBox" hidden><div class="sectionTitle">Đang xuất video <button id="jobClose">Đóng</button></div><pre id="jobLog"></pre></div>
+<audio id="audio" preload="auto"></audio>
+<script src="/editor.js"></script>
+</body>
+</html>

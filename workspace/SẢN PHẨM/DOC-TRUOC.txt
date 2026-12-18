@@ -1,0 +1,12 @@
+THƯ MỤC SẢN PHẨM — VIDEO HOÀN CHỈNH
+
+Claude trả video đã edit xong vào đây, mỗi video một thư mục con (cùng tên với SOURCE):
+  *.mp4          video đăng ngay (9:16 cho Reels/TikTok, 16:9 cho bài đăng/YouTube)
+  cover_*.jpg    ảnh bìa
+  CAPTION.txt    caption + hashtag đăng bài
+  *.srt          phụ đề rời
+  CapCut_*       dự án CapCut để tự chỉnh thêm (tắt CapCut trước khi nhờ Claude cài vào)
+  qa-sheet_*.png ảnh xem nhanh toàn bộ video
+
+Bạn tự xem lại và tự đăng — Claude không đăng bài thay bạn.
+Muốn sửa: nói với Claude "Sửa giúp em: ..." (chê càng cụ thể càng tốt: cảnh nào, giây nào, đổi thành gì).

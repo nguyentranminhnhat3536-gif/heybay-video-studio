@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "slug": "mau-dung-hay-sai",
+  "title": "Mẫu style 2 — Đúng hay Sai (ví dụ: vé Tết 2027)",
+  "aspects": [
+    "9:16"
+  ],
+  "theme": "pop",
+  "brand": {
+    "primary": "#32B67A",
+    "button": "#2F9E1F",
+    "primaryLight": "#7FD8A8",
+    "bgDark": "#0A261B",
+    "danger": "#EF4444",
+    "fontHeading": "Montserrat",
+    "fontBody": "Be Vietnam Pro",
+    "logo": "assets/logo.png",
+    "hotline": "0365 036 006",
+    "source": "https://heybay.vn",
+    "bar": {
+      "enabled": true,
+      "tagline": "Săn vé rẻ, bay thật dễ · Hỗ trợ 0h–24h",
+      "right": "Zalo 0365 036 006",
+      "style": "zalo"
+    },
+    "bgOverlay": "neutral"
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+10%",
+    "vocab": [
+      "HeyBay",
+      "OTP",
+      "mã đặt chỗ",
+      "giao thừa",
+      "tháng Chạp",
+      "Đúng hay Sai"
+    ]
+  },
+  "cast": {
+    "mc": {
+      "name": "MC",
+      "voice": "vi-VN-HoaiMyNeural",
+      "rate": "+12%",
+      "pitch": "+4Hz",
+      "side": "right",
+      "avatar": "MC"
+    },
+    "thisinh": {
+      "name": "Thí sinh",
+      "voice": "vi-VN-NamMinhNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "side": "left",
+      "avatar": "TS"
+    }
+  },
+  "music": {
+    "file": "auto",
+    "volume": 0.5,
+    "duck": true,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    {
+      "scene": "s02",
+      "at": "tick1",
+      "file": "auto-tick",
+      "volume": 0.3
+    },
+    {
+      "scene": "s02",
+      "at": "tick2",
+      "file": "auto-tick",
+      "volume": 0.3
+    },
+    {
+      "scene": "s02",
+      "at": "tick3",
+      "file": "auto-tick",
+      "volume": 0.3
+    },
+    {
+      "scene": "s02",
+      "at": "reveal",
+      "file": "auto-buzz",
+      "volume": 0.35
+    },
+    {
+      "scene": "s03",
+      "at": "reveal",
+      "file": "auto-buzz",
+      "volume": 0.35
+    },
+    {
+      "scene": "s04",
+      "at": "reveal",
+      "file": "auto-chime",
+      "volume": 0.4
+    }
+  ],
+  "captions": {
+    "highlight": [
+      "Đúng hay Sai",
+      "30 Tết",
+      "29 ngày",
+      "29 Tết",
+      "cả tháng",
+      "22/01",
+      "20/02",
+      "OTP",
+      "mã đặt chỗ",
+      "Chính xác",
+      "HeyBay",
+      "Zalo"
+    ]
+  },
+  "cover": {
+    "at": 2.5
+  },
+  "post": {
+    "caption": [
+      "Đúng hay Sai: Tết 2027 có ngày 30 Tết không? Thí sinh của chúng tôi trả lời rất tự tin… và rất sai.",
+      "Thử chơi cùng, anh chị đúng được mấy câu? Đặt vé Tết không sai câu nào: nhắn HeyBay.",
+      "Zalo/Hotline: 0365 036 006",
+      "",
+      "#HeyBay #VeMayBay #VeTet2027"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook-board",
+      "lines": [
+        {
+          "who": "mc",
+          "say": "Chào mừng đến với Đúng hay Sai, phiên bản vé Tết hai không hai bảy!",
+          "text": "Chào mừng đến với Đúng hay Sai, phiên bản vé Tết 2027!"
+        },
+        {
+          "who": "thisinh",
+          "say": "Hỏi gì cũng được, tôi rành Tết lắm!"
+        }
+      ],
+      "captionOverrides": [
+        {
+          "say": "hai không hai bảy",
+          "show": "2027"
+        }
+      ],
+      "react": [
+        {
+          "text": "RÀNH LẮM!",
+          "at": "rành Tết",
+          "style": "pop"
+        }
+      ],
+      "bg": {
+        "file": "assets/bg-san-khau.jpg",
+        "pos916": "60% 60%",
+        "pos169": "50% 62%",
+        "bw": false
+      },
+      "kicker": "Game show 3 câu · Vé Tết 2027",
+      "board": {
+        "head": [
+          "VÒNG ĐỐ",
+          "ĐÁP ÁN"
+        ],
+        "rows": [
+          [
+            "CÂU 1 · 30 TẾT?",
+            "?"
+          ],
+          [
+            "CÂU 2 · CAO ĐIỂM?",
+            "?"
+          ],
+          [
+            "CÂU 3 · VÉ RẺ?",
+            "?"
+          ]
+        ]
+      },
+      "stamp": {
+        "text": "ĐÚNG HAY SAI?",
+        "showAt": "Đúng hay Sai"
+      }
+    },
+    {
+      "id": "s02",
+      "type": "quiz",
+      "round": "CÂU 1/3",
+      "question": "Tết 2027 có ngày 30 Tết?",
+      "options": [
+        "ĐÚNG",
+        "SAI"
+      ],
+      "answer": "SAI",
+      "pick": "ĐÚNG",
+      "pickAt": "Chắc chắn",
+      "countdown": 3,
+      "countdownAt": "năm nào",
+      "revealAt": "Sai rồi",
+      "fact": {
+        "text": "Tháng Chạp năm Bính Ngọ chỉ có 29 ngày: giao thừa là tối 29 Tết, thứ Sáu 05/02/2027.",
+        "source": "Lịch nghỉ Tết 2027 · Bộ Nội vụ"
+      },
+      "bg": {
+        "file": "assets/bg-san-khau.jpg",
+        "pos916": "50% 60%",
+        "pos169": "50% 62%",
+        "bw": false
+      },
+      "lines": [
+        {
+          "who": "mc",
+          "say": "Câu một: Tết hai không hai bảy có ngày ba mươi Tết không?",
+          "text": "Câu 1: Tết 2027 có ngày 30 Tết không?"
+        },
+        {
+          "who": "thisinh",
+          "say": "Ờ, năm nào chẳng có. Chắc chắn đúng!"
+        },
+        {
+          "who": "mc",
+          "say": "Hết giờ! Sai rồi! Tháng Chạp năm nay chỉ có hai mươi chín ngày, giao thừa là tối hai mươi chín Tết.",
+          "text": "Hết giờ! Sai rồi! Tháng Chạp năm nay chỉ có 29 ngày, giao thừa là tối 29 Tết."
+        }
+      ],
+      "captionOverrides": [
+        {
+          "say": "Câu một",
+          "show": "Câu 1"
+        },
+        {
+          "say": "hai không hai bảy",
+          "show": "2027"
+        },
+        {
+          "say": "ba mươi Tết",
+          "show": "30 Tết"
+        },
+        {
+          "say": "hai mươi chín ngày",
+          "show": "29 ngày"
+        },
+        {
+          "say": "hai mươi chín Tết",
+          "show": "29 Tết"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "quiz",
+      "round": "CÂU 2/3",
+      "question": "Cao điểm vé Tết chỉ vài ngày sát Tết?",
+      "options": [
+        "ĐÚNG",
+        "SAI"
+      ],
+      "answer": "SAI",
+      "pick": "ĐÚNG",
+      "pickAt": "đúng luôn",
+      "countdown": 3,
+      "countdownAt": "Cái này",
+      "revealAt": "Lại sai",
+      "fact": {
+        "text": "Cao điểm vé Tết kéo dài cả tháng: 22/01 – 20/02/2027, tức rằm tháng Chạp đến rằm tháng Giêng.",
+        "source": "Vietnam Airlines · 20/08/2026"
+      },
+      "bg": {
+        "file": "assets/bg-san-khau.jpg",
+        "pos916": "40% 60%",
+        "pos169": "50% 62%",
+        "bw": false
+      },
+      "lines": [
+        {
+          "who": "mc",
+          "say": "Câu hai: cao điểm vé Tết chỉ rơi vào vài ngày sát Tết, đúng hay sai?",
+          "text": "Câu 2: cao điểm vé Tết chỉ rơi vào vài ngày sát Tết, đúng hay sai?"
+        },
+        {
+          "who": "thisinh",
+          "say": "Cái này dễ, đúng luôn!"
+        },
+        {
+          "who": "mc",
+          "say": "Lại sai! Cao điểm kéo dài cả tháng, từ hai mươi hai tháng Một đến hai mươi tháng Hai.",
+          "text": "Lại sai! Cao điểm kéo dài cả tháng, từ 22/01 đến 20/02."
+        }
+      ],
+      "react": [
+        {
+          "text": "LẠI SAI!",
+          "at": "Lại sai",
+          "style": "shake"
+        }
+      ],
+      "captionOverrides": [
+        {
+          "say": "Câu hai",
+          "show": "Câu 2"
+        },
+        {
+          "say": "hai mươi hai tháng Một",
+          "show": "22/01"
+        },
+        {
+          "say": "hai mươi tháng Hai",
+          "show": "20/02"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "type": "quiz",
+      "round": "CÂU 3/3",
+      "question": "Thấy vé Tết rẻ bất ngờ trên mạng, cứ chuyển khoản giữ chỗ trước?",
+      "options": [
+        "ĐÚNG",
+        "SAI"
+      ],
+      "answer": "SAI",
+      "pick": "SAI",
+      "pickAt": "chọn sai",
+      "countdown": 3,
+      "countdownAt": "Hai lần",
+      "revealAt": "Chính xác",
+      "fact": {
+        "text": "Không đọc mã OTP cho ai. Không tin ảnh vé gửi qua chat; tự nhập mã đặt chỗ trên trang chính thức của hãng.",
+        "source": "Công an tỉnh Quảng Ninh · 08/01/2026"
+      },
+      "bg": {
+        "file": "assets/bg-cau-cuoi.jpg",
+        "pos916": "50% 50%",
+        "pos169": "50% 48%",
+        "bw": false
+      },
+      "lines": [
+        {
+          "who": "mc",
+          "say": "Câu ba: thấy vé Tết rẻ bất ngờ trên mạng, cứ chuyển khoản giữ chỗ trước?",
+          "text": "Câu 3: thấy vé Tết rẻ bất ngờ trên mạng, cứ chuyển khoản giữ chỗ trước?"
+        },
+        {
+          "who": "thisinh",
+          "say": "Hai lần rồi, lần này tôi chọn sai!"
+        },
+        {
+          "who": "mc",
+          "say": "Chính xác! Đừng đọc mã OTP cho ai, và tự tra mã đặt chỗ trên trang của hãng."
+        }
+      ],
+      "react": [
+        {
+          "text": "CUỐI CÙNG CŨNG ĐÚNG!",
+          "at": "Chính xác",
+          "style": "zoom"
+        }
+      ],
+      "captionOverrides": [
+        {
+          "say": "Câu ba",
+          "show": "Câu 3"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "type": "cta",
+      "speaker": "mc",
+      "voice": "Anh chị đúng được mấy câu? Muốn đặt vé Tết không sai câu nào, nhắn Zalo trên màn hình để HeyBay báo giá hôm nay nhé.",
+      "bg": {
+        "file": "assets/bg-cta.jpg",
+        "pos916": "38% 50%",
+        "pos169": "50% 40%",
+        "bw": false
+      },
+      "logo": "",
+      "sub": "Săn vé rẻ, bay thật dễ",
+      "question": "Anh chị đúng\nmấy câu?",
+      "button": {
+        "text": "Nhắn HeyBay đặt vé Tết",
+        "showAt": "nhắn Zalo"
+      },
+      "hotline": {
+        "label": "ZALO / HOTLINE",
+        "number": "",
+        "showAt": "trên màn hình"
+      }
+    }
+  ]
+}

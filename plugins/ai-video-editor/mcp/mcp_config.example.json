@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "ai-video-editor-kit": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/ai-video-editor-kit/mcp/server.mjs"],
+      "env": {
+        "GROQ_API_KEY": "",
+        "OPENAI_API_KEY": "",
+        "GEMINI_API_KEY": "",
+        "ELEVENLABS_API_KEY": ""
+      }
+    }
+  }
+}

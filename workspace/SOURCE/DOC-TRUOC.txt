@@ -1,0 +1,8 @@
+THƯ MỤC SOURCE — VIDEO QUAY GỐC
+
+Bỏ video quay bằng điện thoại / máy ảnh vào đây.
+Mỗi video một thư mục con, đặt tên: NGÀY_ten-video
+  Ví dụ: 2026-11-25_ve-khu-hoi
+
+Claude chỉ ĐỌC file trong đây, không bao giờ sửa, xoá hay ghi đè.
+Quay xong thì nói với Claude: "Em quay xong rồi, video ở SOURCE/2026-11-25_ve-khu-hoi"

@@ -1,0 +1,52 @@
+BỘ LÀM VIDEO BÁN HÀNG HEYBAY - ĐỌC TRƯỚC
+==========================================
+
+CÀI ĐẶT (chỉ làm 1 lần, khoảng 10-15 phút)
+  1. Cài Claude bản desktop, đăng nhập bằng tài khoản công ty cấp.
+  2. Giải nén file zip này: chuột phải > Extract All (Giải nén tất cả).
+  3. Bấm đúp CAI-DAT.bat. Khi được hỏi có cài thêm không (Node.js, FFmpeg,
+     whisper.cpp, yt-dlp), gõ Y rồi Enter.
+  4. Mở Claude > tab Code > chọn thư mục Documents\Video-Sale.
+  5. Gõ:  Kiểm tra máy   -> Claude báo mọi thứ OK là xong.
+  (Máy Mac: chạy install-sales-kit.sh thay cho CAI-DAT.bat.)
+
+LÀM MỘT VIDEO
+  0. Mở thư mục STYLE MẪU, xem 2 video demo, gõ /chon-style để chọn style
+     (1. Tiểu phẩm tin nhắn, 2. Đúng hay Sai). Tự quay video thì bỏ qua bước này.
+  1. Gõ /lam-video rồi nói: bán gì, cho ai, khách đang lo gì.
+  2. Claude gửi kịch bản -> bạn sửa thoải mái -> gõ "OK kịch bản".
+  3. Quay video và chép vào SOURCE\<tên video>
+     (không có video thì Claude tự tìm số liệu và ảnh nền, hỏi bạn trước khi tải).
+  4. Claude gửi BẢN XEM TRƯỚC (ảnh từng cảnh + lời đọc). Muốn sửa gì nói theo
+     số cảnh, VD: "cảnh 2 đổi tiêu đề", "cảnh 4 nói chậm lại".
+  5. Ưng rồi gõ:  Duyệt, render
+  6. Lấy video trong SẢN PHẨM\<tên video>, tự xem lại rồi mới đăng.
+
+8 LỆNH NHANH (gõ dấu / trong Claude)
+  /help            Xem nhanh các lệnh và cách làm (hoặc /tro-giup)
+  /chon-style      Xem video demo rồi chọn style trước khi làm
+  /lam-video       Làm trọn một video
+  /viet-kich-ban   Viết kịch bản 30-60 giây, có 3 câu mở đầu để chọn
+  /tim-tai-nguyen  Tìm số liệu có nguồn, ảnh nền miễn phí bản quyền
+  /sua-video       Góp ý để Claude sửa; đổi video dọc <-> ngang
+  /mo-capcut       Xuất dự án CapCut để tự chỉnh từng lớp
+  /dong-goi-sale   Gom 3 thư mục của một video thành file .zip để gửi
+
+THƯ MỤC TRONG Documents\Video-Sale
+  STYLE MẪU                          Video demo các style sếp đã duyệt (chỉ để xem)
+  SOURCE                            Video bạn quay (Claude chỉ đọc, không sửa)
+  Cảnh trám hoặc hình ảnh minh họa   Ảnh nền, clip chèn, bảng nguồn kiểm chứng
+  SẢN PHẨM                           Video đăng ngay, ảnh bìa, caption, phụ đề,
+                                     dự án CapCut
+
+MỞ VIDEO TRONG CAPCUT
+  Tắt hẳn CapCut -> mở thư mục CapCut_... trong SẢN PHẨM\<tên video>
+  -> bấm đúp MO-TRONG-CAPCUT.bat -> mở lại CapCut, dự án nằm đầu danh sách.
+
+LUẬT CÔNG TY
+  - Không nói giá vé cụ thể trong video; dùng "nhắn để báo giá hôm nay".
+  - Không đọc số điện thoại trong lời thoại; số hiện trên màn hình.
+  - Không dùng nhạc, hình, video của người khác.
+
+Hướng dẫn đầy đủ: HUONG-DAN-SALE.md (sau khi cài nằm trong Documents\Video-Sale).
+Cần hỗ trợ: hỏi quản lý.

@@ -1,0 +1,42 @@
+{
+  "name": "ai-video-editor-kit",
+  "version": "1.0.0",
+  "description": "Universal, model-agnostic AI video editing kit (6-step workflow, FFmpeg CLI, HyperFrames motion engine, MCP server, and multi-agent skills for Claude, Gemini, Codex, Cursor, Windsurf, Copilot, Cline, and local LLMs).",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "video-kit": "./scripts/video-kit.mjs",
+    "video-kit-mcp": "./mcp/server.mjs"
+  },
+  "scripts": {
+    "studio": "node studio/server.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "video": "node scripts/video-kit.mjs",
+    "sync": "node scripts/sync-agents.mjs",
+    "sync:check": "node scripts/sync-agents.mjs --check",
+    "learn": "node scripts/learn-rule.mjs",
+    "mcp": "node mcp/server.mjs",
+    "test": "node tests/smoke-test.mjs",
+    "pack:sales": "node scripts/pack-sales-kit.mjs",
+    "pack:vps": "node scripts/pack-vps-kit.mjs",
+    "vps:init": "node scripts/vps-init-workspaces.mjs",
+    "vps:start": "node scripts/vps-init-workspaces.mjs && node studio/server.mjs",
+    "handoff": "node scripts/video-kit.mjs package-handoff"
+  },
+  "keywords": [
+    "ai-video-editor",
+    "agent-skills",
+    "hyperframes",
+    "ffmpeg",
+    "mcp",
+    "claude-code",
+    "codex",
+    "gemini",
+    "cursor",
+    "video-editing"
+  ],
+  "license": "MIT"
+}

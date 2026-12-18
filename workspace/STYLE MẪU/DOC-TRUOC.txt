@@ -1,0 +1,16 @@
+THƯ MỤC STYLE MẪU — XEM TRƯỚC RỒI CHỌN STYLE
+
+Đây là video demo các style đã được sếp duyệt. Xem trước khi làm video mới, rồi chọn 1 style:
+
+  1 - Tiểu phẩm tin nhắn.mp4
+      Khách nhắn tin hỏi ngây ngô, HeyBay trả lời. Mỗi câu đùa kèm 1 mẹo có nguồn.
+      Hợp khi chủ đề có tình huống khách hay hỏi (vé Tết, hành lý, đổi vé...).
+
+  2 - Đúng hay Sai.mp4
+      Game show 3 câu đố, đếm ngược 3 giây, lật đáp án kèm kiến thức.
+      Hợp khi chủ đề có 3 hiểu lầm phổ biến để đố.
+
+Cách chọn: trong Claude gõ  /chon-style  (hoặc nói "Làm video style 1" / "Làm video style 2").
+Claude sẽ viết kịch bản đúng style, gửi bản xem trước để bạn duyệt rồi mới xuất video.
+
+Đây là thư mục để xem, không bỏ file của bạn vào đây.

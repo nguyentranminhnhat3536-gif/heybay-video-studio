@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPS Video Portal — HEYSOFT & HeyBay (R020)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #1f2630;
+      --border: rgba(255, 255, 255, 0.1);
+      --primary: #05c074;
+      --accent: #2ee899;
+      --btn: #03a862;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --danger: #f85149;
+      --warn: #d29922;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-bar { display: flex; align-items: center; gap: 14px; }
+    .logo-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 6px 12px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .logo-card img { max-height: 30px; max-width: 130px; object-fit: contain; display: block; }
+    .brand-title { font-weight: 700; font-size: 16px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .pill.accent { border-color: var(--primary); color: var(--accent); background: rgba(5, 192, 116, 0.12); }
+    .pill.danger { border-color: var(--danger); color: #ff9c97; background: rgba(248, 81, 73, 0.14); }
+    button, .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface2);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    button:hover, .btn:hover { border-color: var(--primary); }
+    button.primary, .btn.primary { background: var(--btn); border-color: var(--primary); color: #fff; }
+    button.primary:hover, .btn.primary:hover { filter: brightness(1.1); }
+    button.danger { background: rgba(248, 81, 73, 0.15); border-color: var(--danger); color: #ff9c97; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    select, input, textarea {
+      background: #0b0f14;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.45; }
+    .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 64px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn { background: transparent; border-color: transparent; color: var(--muted); }
+    .tab-btn.active { background: var(--surface); border-color: var(--primary); color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .workspace-grid { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 960px) { .workspace-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 15px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .demo-video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+      background: #000;
+      margin: 10px 0;
+    }
+    .proj-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .proj-item.active { border-color: var(--primary); background: rgba(5, 192, 116, 0.1); }
+    .proj-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--muted); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .rules-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #c9d1d9; }
+    .rules-list li { margin-bottom: 4px; }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+    .preview-grid img { width: 100%; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+    pre.code {
+      background: #080b10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .alert { padding: 10px 14px; border-radius: 10px; font-size: 13px; border: 1px solid var(--border); }
+    .alert.ok { background: rgba(5, 192, 116, 0.12); border-color: var(--primary); color: var(--accent); }
+    .alert.err { background: rgba(248, 81, 73, 0.14); border-color: var(--danger); color: #ffb4af; }
+    .alert.warn { background: rgba(210, 153, 34, 0.14); border-color: var(--warn); color: #f2cc60; }
+    .progress-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.25s ease; }
+    .auth-overlay {
+      max-width: 440px;
+      margin: 80px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-bar">
+      <div class="logo-card"><img id="brandLogo" alt="Logo" /></div>
+      <div>
+        <div class="brand-title" id="brandName">VPS Video Portal</div>
+        <div class="brand-sub" id="brandSub">Cách ly tuyệt đối theo công ty (R020)</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pill accent" id="companyLockPill">CONG-TY.txt</span>
+      <select id="companySelect" title="Chuyển không gian công ty"></select>
+      <a id="kitDownloadBtn" class="btn hidden" href="#">Tải Sales Kit (.zip)</a>
+      <a id="studioLink" class="btn" href="/">Mở Studio NLE</a>
+      <button id="tokenBtn" type="button">Token</button>
+    </div>
+  </header>
+
+  <div id="authBox" class="auth-overlay hidden">
+    <h3 style="margin-top:0">Đăng nhập VPS Video Portal</h3>
+    <p class="muted">Nhập Token truy cập được cấp (Admin <code>STUDIO_ACCESS_TOKEN</code>, hoặc token riêng <code>HEYSOFT_ACCESS_TOKEN</code> / <code>HEYBAY_ACCESS_TOKEN</code>).</p>
+    <div class="stack">
+      <input id="tokenInput" type="password" placeholder="Nhập Access Token..." />
+      <button id="tokenSaveBtn" class="primary" type="button">Kết nối VPS</button>
+      <div id="authError" class="alert err hidden"></div>
+    </div>
+  </div>
+
+  <main id="appMain" class="container hidden">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="styles" type="button">1. Thư viện Style mẫu (/chon-style)</button>
+      <button class="tab-btn" data-tab="projects" type="button">2. Dựng & Duyệt Video (/lam-video)</button>
+      <button class="tab-btn" data-tab="brand" type="button">3. Hồ sơ Thương hiệu & API / n8n</button>
+    </div>
+
+    <section id="tab-styles" class="stack">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3 style="margin-bottom:4px">Video mẫu đã được sếp duyệt — <span id="stylesCompanyLabel"></span></h3>
+            <div class="muted">Xem mẫu rồi bấm "Tạo dự án mới theo Style này". Dữ liệu của hai công ty tách biệt hoàn toàn (R020).</div>
+          </div>
+          <span class="pill" id="zaloPill">ZALO: 0365 036 006</span>
+        </div>
+        <ul class="rules-list" id="rulesList"></ul>
+      </div>
+      <div class="grid-2" id="demosGrid"></div>
+      <div class="grid-2" id="stylesGrid"></div>
+    </section>
+
+    <section id="tab-projects" class="hidden">
+      <div class="workspace-grid">
+        <div class="card stack">
+          <div class="row" style="justify-content:space-between">
+            <h3 style="margin:0">Dự án (<span id="projCount">0</span>)</h3>
+            <button id="refreshProjBtn" type="button">Làm mới</button>
+          </div>
+          <div class="stack" style="padding:10px;border:1px dashed var(--border);border-radius:10px">
+            <input id="newSlugInput" placeholder="Tên slug (VD: erp-kho-thang-12)" />
+            <input id="newTitleInput" placeholder="Tiêu đề video (tùy chọn)" />
+            <select id="newStyleSelect"></select>
+            <button id="createProjBtn" class="primary" type="button">+ Tạo dự án mới</button>
+          </div>
+          <div id="projectList"></div>
+        </div>
+
+        <div id="projectEditorEmpty" class="card">
+          <h3>Chọn hoặc tạo 1 dự án bên trái</h3>
+          <p class="muted">Quy trình bắt buộc trên VPS: <b>1. Chỉnh nội dung & Kiểm lỗi (Validate)</b> → <b>2. Tạo bản xem trước (Preview R017)</b> → <b>3. Duyệt (Approve)</b> → <b>4. Render MP4 + CapCut + Kiểm định QA</b> → <b>5. Tải gói 3 thư mục (.zip)</b>.</p>
+        </div>
+
+        <div id="projectEditorPane" class="stack hidden">
+          <div class="card stack">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <h3 id="edTitle" style="margin:0"></h3>
+                <div class="muted" id="edMeta"></div>
+              </div>
+              <div class="row">
+                <span class="pill accent" id="edStatusPill">draft</span>
+                <button id="deleteProjBtn" class="danger" type="button">Xóa</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <button id="saveJsonBtn" class="primary" type="button">Lưu & Kiểm lỗi</button>
+              <button id="previewBtn" type="button">Tạo Xem trước (R017)</button>
+              <button id="approveBtn" type="button">Duyệt bản xem trước</button>
+              <button id="deliverBtn" class="primary" type="button">Render MP4 + CapCut + QA</button>
+              <button id="qaBtn" type="button">Chạy lại QA</button>
+              <a id="bundleZipBtn" class="btn" href="#">Tải gói 3 thư mục (.zip)</a>
+            </div>
+
+            <div class="row">
+              <label class="muted"><input type="checkbox" id="stubVoiceChk" /> Dùng giọng giả lập nhanh (test không cần mạng)</label>
+              <label class="muted">Tải ảnh/clip lên dự án:
+                <select id="uploadTargetSel" style="padding:4px 8px;font-size:12px">
+                  <option value="asset">Cảnh trám / assets/</option>
+                  <option value="source">Video quay gốc (SOURCE/)</option>
+                </select>
+                <input type="file" id="assetUploadInput" style="font-size:12px;padding:4px" />
+              </label>
+            </div>
+
+            <div id="jobBanner" class="alert warn hidden">
+              <div id="jobText">Đang xử lý...</div>
+              <div class="progress-bar"><div class="progress-fill" id="jobFill"></div></div>
+            </div>
+            <div id="validationBox" class="alert ok hidden"></div>
+          </div>
+
+          <div class="card stack">
+            <div class="row" style="justify-content:space-between">
+              <h3 style="margin:0">Nội dung kịch bản JSON (<span id="edFileLabel"></span>)</h3>
+              <span class="muted" id="assetsSummary"></span>
+            </div>
+            <textarea id="jsonEditor" rows="18" spellcheck="false"></textarea>
+          </div>
+
+          <div id="previewCard" class="card stack hidden">
+            <h3>Bản xem trước (PREVIEW.md & Storyboard R017)</h3>
+            <div class="preview-grid" id="previewImgs"></div>
+            <pre class="code" id="previewMdBox"></pre>
+          </div>
+
+          <div id="deliverablesCard" class="card stack hidden">
+            <h3>Sản phẩm đã xuất (SẢN PHẨM/) & Báo cáo QA</h3>
+            <div class="grid-2" id="mp4List"></div>
+            <div class="preview-grid" id="qaSheetList"></div>
+            <div id="capcutBadgeBox" class="muted"></div>
+            <pre class="code" id="captionBox"></pre>
+            <pre class="code" id="qaReportBox"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-brand" class="stack hidden">
+      <div class="card stack">
+        <h3>Gọi tự động từ n8n / AI Agent / CLI trên VPS</h3>
+        <pre class="code" id="apiSnippetsBox"></pre>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>BRAND.md</h3><pre class="code" id="brandMdBox"></pre></div>
+        <div class="card"><h3>PRODUCTS.md & TEAM.md</h3><pre class="code" id="productsMdBox"></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pathSlug = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    const lockedByUrl = pathSlug === 'heybay' ? 'heybay' : null;
+    const qsToken = new URLSearchParams(location.search).get('token');
+    if (qsToken) sessionStorage.setItem('vps_portal_token', qsToken);
+
+    const state = {
+      token: sessionStorage.getItem('vps_portal_token') || '',
+      role: 'admin',
+      allowedCompanies: ['heybay'],
+      companyId: 'heybay',
+      company: null,
+      project: null,
+      pollTimer: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function authHeaders(extra = {}) {
+      const h = { ...extra };
+      if (state.token) h['Authorization'] = 'Bearer ' + state.token;
+      return h;
+    }
+
+    function withToken(url) {
+      if (!state.token) return url;
+      const sep = url.includes('?') ? '&' : '?';
+      return url + sep + 'token=' + encodeURIComponent(state.token);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        headers: authHeaders(opts.headers || {}),
+      });
+      if (res.status === 401) {
+        showAuth('Token không hợp lệ hoặc cần đăng nhập VPS.');
+        throw new Error('Unauthorized');
+      }
+      const data = await res.json().catch(() => ({ ok: false, error: res.statusText }));
+      if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      return data;
+    }
+
+    function showAuth(msg = '') {
+      $('appMain').classList.add('hidden');
+      $('authBox').classList.remove('hidden');
+      if (msg) {
+        $('authError').textContent = msg;
+        $('authError').classList.remove('hidden');
+      } else {
+        $('authError').classList.add('hidden');
+      }
+    }
+
+    function applyBrandTheme(comp) {
+      const c = comp.colors || {};
+      document.documentElement.style.setProperty('--bg', c.bgDark || '#0d1117');
+      document.documentElement.style.setProperty('--surface', c.surface || '#161b22');
+      document.documentElement.style.setProperty('--primary', c.primary || '#05c074');
+      document.documentElement.style.setProperty('--accent', c.accent || '#2ee899');
+      document.documentElement.style.setProperty('--btn', c.button || '#03a862');
+      document.title = comp.name + ' — VPS Video Portal';
+      $('brandLogo').src = withToken(comp.logoUrl);
+      $('brandName').textContent = comp.name + ' · VPS Video Portal';
+      $('brandSub').textContent = comp.subtitle;
+      $('companyLockPill').textContent = 'CONG-TY.txt = ' + comp.id;
+      $('stylesCompanyLabel').textContent = comp.name;
+      $('zaloPill').textContent = 'ZALO: ' + comp.zaloDisplay;
+      if (comp.kitAvailable) {
+        $('kitDownloadBtn').href = withToken('/api/kits/' + comp.id + '/download');
+        $('kitDownloadBtn').classList.remove('hidden');
+      } else {
+        $('kitDownloadBtn').classList.add('hidden');
+      }
+      if (state.role !== 'admin') $('studioLink').classList.add('hidden');
+      else $('studioLink').classList.remove('hidden');
+    }
+
+    async function boot() {
+      try {
+        const who = await api('/api/auth/whoami');
+        state.role = who.role;
+        state.allowedCompanies = who.companies || [];
+        $('authBox').classList.add('hidden');
+        $('appMain').classList.remove('hidden');
+
+        if (lockedByUrl && state.allowedCompanies.includes(lockedByUrl)) {
+          state.companyId = lockedByUrl;
+        } else if (!state.allowedCompanies.includes(state.companyId)) {
+          state.companyId = state.allowedCompanies[0];
+        }
+
+        const sel = $('companySelect');
+        sel.innerHTML = '';
+        for (const id of state.allowedCompanies) {
+          const opt = document.createElement('option');
+          opt.value = id;
+          opt.textContent = id === 'heysoft' ? 'HEYSOFT (Odoo ERP B2B)' : 'HeyBay (Vé máy bay B2C)';
+          sel.appendChild(opt);
+        }
+        sel.value = state.companyId;
+        sel.classList.toggle('hidden', Boolean(lockedByUrl) || state.allowedCompanies.length <= 1);
+        await loadCompany(state.companyId);
+      } catch (e) {
+        if (e.message !== 'Unauthorized') showAuth(e.message);
+      }
+    }
+
+    async function loadCompany(companyId) {
+      state.companyId = companyId;
+      state.project = null;
+      const { company } = await api('/api/companies/' + companyId);
+      state.company = company;
+      applyBrandTheme(company);
+
+      // Rules
+      $('rulesList').innerHTML = (company.rulesSummary || []).map((r) => '<li>' + esc(r) + '</li>').join('');
+
+      // Demos
+      $('demosGrid').innerHTML = (company.demos || []).map((d) => `
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <strong>${esc(d.filename)}</strong>
+            <span class="pill">${d.sizeMb} MB</span>
+          </div>
+          <video class="demo-video" controls preload="metadata" src="${withToken(d.url)}"></video>
+        </div>
+      `).join('');
+
+      // Styles
+      $('stylesGrid').innerHTML = (company.styles || []).map((st) => `
+        <div class="card stack">
+          <div>
+            <h3 style="margin-bottom:4px">${esc(st.name)}</h3>
+            <div class="muted">Mã style: <code>${esc(st.id)}</code> · Tỉ lệ: ${(st.template?.aspects || ['9:16']).join(', ')}</div>
+          </div>
+          <pre class="code" style="max-height:190px">${esc((st.styleMd || '').slice(0, 1100))}</pre>
+          <button class="primary" type="button" onclick="quickCreateFromStyle('${esc(st.id)}')">Tạo dự án mới theo Style này</button>
+        </div>
+      `).join('');
+
+      // Style selector
+      $('newStyleSelect').innerHTML = (company.styles || []).map((st) => `<option value="${esc(st.id)}">${esc(st.id)} — ${esc(st.name).slice(0, 48)}</option>`).join('');
+
+      // Brand & API tab
+      $('brandMdBox').textContent = company.brandMd || '';
+      $('productsMdBox').textContent = (company.productsMd || '') + '\n\n---\n\n' + (company.teamMd || '');
+      const origin = location.origin;
+      const tokName = company.id === 'heysoft' ? 'HEYSOFT_ACCESS_TOKEN' : 'HEYBAY_ACCESS_TOKEN';
+      $('apiSnippetsBox').textContent = [
+        `# 1. Tạo dự án mới (${company.name}) qua n8n / HTTP API`,
+        `curl -X POST "${origin}/api/companies/${company.id}/projects" \\`,
+        `  -H "Authorization: Bearer $${tokName}" \\`,
+        `  -H "Content-Type: application/json" \\`,
+        `  -d '{"slug":"chien-dich-moi","styleId":"${company.styles?.[0]?.id || ''}"}'`,
+        ``,
+        `# 2. Tạo bản xem trước (R017) -> Duyệt -> Render MP4 + CapCut + QA`,
+        `curl -X POST "${origin}/api/companies/${company.id}/projects/chien-dich-moi/preview" -H "Authorization: Bearer $${tokName}" -H "Content-Type: application/json" -d '{}'`,
+        `curl -X POST "${origin}/api/companies/${company.id}/projects/chien-dich-moi/approve" -H "Authorization: Bearer $${tokName}" -H "Content-Type: application/json" -d '{"note":"OK"}'`,
+        `curl -X POST "${origin}/api/companies/${company.id}/projects/chien-dich-moi/deliver" -H "Authorization: Bearer $${tokName}" -H "Content-Type: application/json" -d '{}'`,
+        ``,
+        `# 3. Chạy Claude Code / AI Agent trực tiếp trong workspace cách ly trên VPS:`,
+        `cd ${company.workspacePath} && cat CONG-TY.txt  # -> ${company.id}`,
+      ].join('\n');
+
+      renderProjectList(company.projects || []);
+      $('projectEditorPane').classList.add('hidden');
+      $('projectEditorEmpty').classList.remove('hidden');
+    }
+
+    function renderProjectList(projects) {
+      $('projCount').textContent = projects.length;
+      const box = $('projectList');
+      if (!projects.length) {
+        box.innerHTML = '<div class="muted">Chưa có dự án nào. Hãy tạo dự án đầu tiên phía trên.</div>';
+        return;
+      }
+      box.innerHTML = projects.map((p) => `
+        <div class="proj-item ${state.project?.slug === p.slug ? 'active' : ''}" onclick="openProject('${esc(p.slug)}')">
+          <div><strong>${esc(p.slug)}</strong></div>
+          <div class="muted" style="font-size:12px">${esc((p.title || '').slice(0, 64))}</div>
+          <div class="proj-meta">
+            <span>${esc(p.status)}</span>
+            <span>${p.mp4Count} MP4 · ${p.capcutCount} CapCut</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.quickCreateFromStyle = async function(styleId) {
+      switchTab('projects');
+      $('newStyleSelect').value = styleId;
+      $('newSlugInput').focus();
+    };
+
+    window.openProject = async function(slug) {
+      const { project } = await api(`/api/companies/${state.companyId}/projects/${encodeURIComponent(slug)}`);
+      state.project = project;
+      renderProjectEditor(project);
+      const { projects } = await api(`/api/companies/${state.companyId}/projects`);
+      renderProjectList(projects);
+    };
+
+    function renderProjectEditor(p) {
+      $('projectEditorEmpty').classList.add('hidden');
+      $('projectEditorPane').classList.remove('hidden');
+      $('edTitle').textContent = p.title || p.slug;
+      $('edMeta').textContent = `${p.companyName} · slug: ${p.slug} · engine: ${p.engine}`;
+      $('edStatusPill').textContent = p.status;
+      $('edFileLabel').textContent = p.contentFile;
+      $('jsonEditor').value = JSON.stringify(p.content, null, 2);
+      $('assetsSummary').textContent = `SOURCE: ${p.folders.source.length} · B-roll/Assets: ${p.folders.assets.length}`;
+      $('bundleZipBtn').href = withToken(`/api/companies/${p.company}/projects/${p.slug}/download-bundle`);
+      $('approveBtn').disabled = !p.previewReady;
+
+      const vb = $('validationBox');
+      vb.classList.remove('hidden', 'ok', 'err', 'warn');
+      if (p.validation?.ok) {
+        vb.classList.add('ok');
+        vb.textContent = 'Hợp lệ 100% (đạt kiểm tra R020/R016/R009)' + (p.validation.warnings?.length ? ' · Cảnh báo: ' + p.validation.warnings.join('; ') : '');
+      } else {
+        vb.classList.add('err');
+        vb.textContent = 'Lỗi dữ liệu: ' + (p.validation?.errors || []).join(' | ');
+      }
+
+      if (p.previewReady) {
+        $('previewCard').classList.remove('hidden');
+        $('previewMdBox').textContent = p.previewMd || '';
+        $('previewImgs').innerHTML = (p.previewImages || []).map((img) =>
+          `<a href="${withToken(img.url)}" target="_blank"><img src="${withToken(img.url)}" alt="${esc(img.filename)}" title="${esc(img.filename)}" /></a>`
+        ).join('');
+      } else {
+        $('previewCard').classList.add('hidden');
+      }
+
+      const d = p.deliverables || {};
+      if ((d.mp4s?.length || 0) > 0 || p.qaReportMd) {
+        $('deliverablesCard').classList.remove('hidden');
+        $('mp4List').innerHTML = (d.mp4s || []).map((m) => `
+          <div class="card">
+            <div class="row" style="justify-content:space-between">
+              <strong>${esc(m.path)}</strong>
+              <a class="btn" href="${withToken(m.url)}" download>Tải MP4 (${m.sizeMb} MB)</a>
+            </div>
+            <video class="demo-video" controls preload="metadata" src="${withToken(m.url)}"></video>
+          </div>
+        `).join('');
+        $('qaSheetList').innerHTML = (d.qaSheets || []).map((q) =>
+          `<a href="${withToken(q.url)}" target="_blank"><img src="${withToken(q.url)}" alt="${esc(q.path)}" /></a>`
+        ).join('');
+        $('capcutBadgeBox').textContent = d.capcutDirs?.length
+          ? 'Dự án CapCut đã đóng gói kèm MO-TRONG-CAPCUT.bat: ' + d.capcutDirs.join(', ') + ' (bấm "Tải gói 3 thư mục (.zip)" để mở trên CapCut Desktop).'
+          : '';
+        $('captionBox').textContent = p.captionTxt ? ('CAPTION.txt:\n' + p.captionTxt) : '';
+        $('captionBox').classList.toggle('hidden', !p.captionTxt);
+        $('qaReportBox').textContent = p.qaReportMd || '';
+        $('qaReportBox').classList.toggle('hidden', !p.qaReportMd);
+      } else {
+        $('deliverablesCard').classList.add('hidden');
+      }
+    }
+
+    function pollJob(jobId) {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      $('jobBanner').classList.remove('hidden', 'ok', 'err');
+      $('jobBanner').classList.add('warn');
+      state.pollTimer = setInterval(async () => {
+        try {
+          const { job } = await api('/api/jobs/' + jobId);
+          $('jobText').textContent = `[${job.status}] ${job.pct}% — ${job.message || ''}`;
+          $('jobFill').style.width = (job.pct || 5) + '%';
+          if (job.status === 'done' || job.status === 'failed') {
+            clearInterval(state.pollTimer);
+            state.pollTimer = null;
+            $('jobBanner').classList.remove('warn');
+            $('jobBanner').classList.add(job.status === 'done' ? 'ok' : 'err');
+            if (job.status === 'failed') $('jobText').textContent = 'Thất bại: ' + (job.error || 'Unknown error');
+            if (state.project) await openProject(state.project.slug);
+          }
+        } catch (err) {
+          clearInterval(state.pollTimer);
+          $('jobText').textContent = 'Lỗi kiểm tra job: ' + err.message;
+        }
+      }, 1500);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+      ['styles', 'projects', 'brand'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== name));
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    $('companySelect').addEventListener('change', (e) => loadCompany(e.target.value));
+    $('tokenBtn').addEventListener('click', () => showAuth(''));
+    $('tokenSaveBtn').addEventListener('click', () => {
+      state.token = $('tokenInput').value.trim();
+      sessionStorage.setItem('vps_portal_token', state.token);
+      boot();
+    });
+    $('refreshProjBtn').addEventListener('click', () => loadCompany(state.companyId));
+
+    $('createProjBtn').addEventListener('click', async () => {
+      try {
+        const slug = $('newSlugInput').value.trim();
+        const title = $('newTitleInput').value.trim();
+        const styleId = $('newStyleSelect').value;
+        const { project } = await api(`/api/companies/${state.companyId}/projects`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug, title, styleId }),
+        });
+        $('newSlugInput').value = '';
+        $('newTitleInput').value = '';
+        await openProject(project.slug);
+      } catch (e) {
+        alert(e.message);
+      }
+    });
+
+    $('saveJsonBtn').addEventListener('click', async () => {
+      if (!state.project) return;
+      try {
+        const parsed = JSON.parse($('jsonEditor').value);
+        const res = await api(`/api/companies/${state.companyId}/projects/${state.project.slug}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: parsed }),
+        });
+        state.project = res.project;
+        renderProjectEditor(res.project);
+      } catch (e) {
+        alert('Lỗi lưu JSON: ' + e.message);
+      }
+    });
+
+    $('previewBtn').addEventListener('click', async () => {
+      if (!state.project) return;
+      try {
+        const { job } = await api(`/api/companies/${state.companyId}/projects/${state.project.slug}/preview`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stubVoice: $('stubVoiceChk').checked }),
+        });
+        pollJob(job.id);
+      } catch (e) {
+        alert(e.message);
+      }
+    });
+
+    $('approveBtn').addEventListener('click', async () => {
+      if (!state.project) return;
+      try {
+        const res = await api(`/api/companies/${state.companyId}/projects/${state.project.slug}/approve`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ note: 'Duyệt qua VPS Portal' }),
+        });
+        state.project = res.project;
+        renderProjectEditor(res.project);
+      } catch (e) {
+        alert(e.message);
+      }
+    });
+
+    $('deliverBtn').addEventListener('click', async () => {
+      if (!state.project) return;
+      try {
+        const { job } = await api(`/api/companies/${state.companyId}/projects/${state.project.slug}/deliver`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stubVoice: $('stubVoiceChk').checked }),
+        });
+        pollJob(job.id);
+      } catch (e) {
+        alert(e.message);
+      }
+    });
+
+    $('qaBtn').addEventListener('click', async () => {
+      if (!state.project) return;
+      try {
+        const res = await api(`/api/companies/${state.companyId}/projects/${state.project.slug}/qa`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        state.project = res.project;
+        renderProjectEditor(res.project);
+        alert(res.ok ? 'QA ĐẠT CHUẨN 100%!' : 'QA có mục chưa đạt — xem chi tiết trong QA-REPORT.md.');
+      } catch (e) {
+        alert(e.message);
+      }
+    });
+
+    $('deleteProjBtn').addEventListener('click', async () => {
+      if (!state.project || !confirm(`Xóa dự án "${state.project.slug}" khỏi _lam-viec?`)) return;
+      await api(`/api/companies/${state.companyId}/projects/${state.project.slug}`, { method: 'DELETE' });
+      await loadCompany(state.companyId);
+    });
+
+    $('assetUploadInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !state.project) return;
+      try {
+        const target = $('uploadTargetSel').value;
+        const buf = await file.arrayBuffer();
+        const res = await api(`/api/companies/${state.companyId}/projects/${state.project.slug}/upload`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/octet-stream',
+            'x-filename': file.name,
+            'x-target': target,
+          },
+          body: buf,
+        });
+        alert(`Đã tải lên thành công: ${res.relPath}`);
+        e.target.value = '';
+        await openProject(state.project.slug);
+      } catch (err) {
+        alert('Lỗi tải file: ' + err.message);
+      }
+    });
+
+    boot();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+BỘ LÀM VIDEO BÁN HÀNG HEYBAY - ĐỌC TRƯỚC
+==========================================================
+
+CÀI ĐẶT (chỉ làm 1 lần, tách biệt hoàn toàn theo công ty)
+  1. Giải nén file zip này (chuột phải > Extract All).
+  2. Bấm đúp CAI-DAT.bat (Windows) hoặc chạy install-sales-kit.sh (macOS).
+  3. Mở Antigravity / Claude Desktop (tab Code) / Cursor -> chọn thư mục:
+     Documents\Video-Sale-HeyBay
+     (Thư mục này đã có sẵn CONG-TY.txt = heybay, tuyệt đối không lẫn với công ty khác!)
+
+CÁCH DÙNG NHANH CHO SALE / FANPAGE
+  1. Xem video mẫu trong STYLE MẪU, gõ /chon-style để chọn style:
+     (1. Tiểu phẩm tin nhắn, 2. Đúng hay Sai)
+  2. Gõ /lam-video rồi dán dữ liệu/chủ đề của Sale (hoặc bỏ clip vào SOURCE).
+  3. Xem BẢN XEM TRƯỚC (PREVIEW.md + bảng ảnh phân cảnh) -> gõ "Duyệt, render".
+  4. Hệ thống tự động kiểm định chất lượng hình ảnh & âm thanh (QA-REPORT.md đạt PASS)
+     trước khi xuất video hoàn chỉnh + dự án CapCut vào SẢN PHẨM\<tên-video>.
+
+QUY TẮC BẮT BUỘC
+  - Không nói giá vé cụ thể trong video; dùng "nhắn để báo giá hôm nay".
+  - Không đọc số điện thoại thành tiếng trong lời đọc; hiển thị trên viên Zalo 0365 036 006.
+  - Khi cần mở trên CapCut PC: tắt CapCut -> bấm đúp MO-TRONG-CAPCUT.bat trong thư mục CapCut.

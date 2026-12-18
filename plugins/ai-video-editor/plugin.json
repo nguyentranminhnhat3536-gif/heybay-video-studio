@@ -1,0 +1,13 @@
+{
+  "name": "ai-video-editor",
+  "displayName": "AI Video Editor & Sales Video Kit",
+  "version": "1.1.0",
+  "description": "Universal cross-machine AI video editing & sales pipeline (Auto Asset Research -> Brief -> Standards -> Draft Gate -> FFmpeg/HyperFrames Render -> Safe CapCut Transfer -> 3-Folder Sales Handoff -> Learned Skill Evolution).",
+  "suggestedPrompts": [
+    "/lam-video 3 bí mật vé máy bay cho HeyBay (chưa có video quay gốc)",
+    "/tim-tai-nguyen Tìm số liệu thật, ảnh minh chứng bo góc Glow và B-roll sạch cho chủ đề ...",
+    "/viet-kich-ban Viết kịch bản bán hàng 60 giây dễ đọc cho sản phẩm ...",
+    "/mo-capcut Xuất và nạp dự án CapCut tách từng lớp lên CapCut Desktop",
+    "/dong-goi-sale Đóng gói 3 thư mục chuẩn (SOURCE, Cảnh trám hoặc hình ảnh minh họa, SẢN PHẨM) kèm .zip"
+  ]
+}

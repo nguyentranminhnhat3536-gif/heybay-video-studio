@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "slug": "vi-du-hai-kien-thuc",
+  "title": "Ví dụ: chat + quiz (vui và có kiến thức)",
+  "aspects": ["9:16", "16:9"],
+  "theme": "pop",
+  "brand": {
+    "primary": "#32B67A",
+    "button": "#2F9E1F",
+    "primaryLight": "#6FDCA5",
+    "bgDark": "#081526",
+    "fontHeading": "Montserrat",
+    "fontBody": "Be Vietnam Pro",
+    "logo": "assets/logo.png",
+    "hotline": "0365 036 006",
+    "source": "https://heybay.vn",
+    "bgOverlay": "neutral",
+    "bar": { "enabled": true, "tagline": "Vé máy bay · Visa · Tour", "right": "ZALO: 0365 036 006", "style": "zalo" }
+  },
+  "voice": { "engine": "stub", "voice": "vi-VN-HoaiMyNeural", "rate": "+8%", "vocab": ["HeyBay", "Tết", "Bính Ngọ"] },
+  "cast": {
+    "khach": { "name": "Anh Tuấn", "voice": "vi-VN-NamMinhNeural", "rate": "+6%", "pitch": "+0Hz", "side": "left", "avatar": "AT" },
+    "heybay": { "name": "HeyBay", "voice": "vi-VN-HoaiMyNeural", "rate": "+8%", "pitch": "+0Hz", "side": "right", "avatar": "logo" },
+    "mc": { "name": "Người dẫn", "voice": "vi-VN-HoaiMyNeural", "rate": "+10%", "pitch": "+20Hz", "side": "left", "avatar": "MC" },
+    "thisinh": { "name": "Thí sinh", "voice": "vi-VN-NamMinhNeural", "rate": "+4%", "pitch": "-12Hz", "side": "right", "avatar": "TS" }
+  },
+  "music": { "file": "auto", "volume": 0.5, "duck": true, "fadeOut": 1.5 },
+  "sfx": [
+    { "scene": "s01", "at": "line1", "file": "auto-pop", "volume": 0.5 },
+    { "scene": "s01", "at": "line2", "file": "auto-pop", "volume": 0.5 },
+    { "scene": "s01", "at": "line3", "file": "auto-pop", "volume": 0.5 },
+    { "scene": "s01", "at": "react1", "file": "auto-scratch", "volume": 0.5 },
+    { "scene": "s02", "at": "tick1", "file": "auto-tick", "volume": 0.45 },
+    { "scene": "s02", "at": "tick2", "file": "auto-tick", "volume": 0.45 },
+    { "scene": "s02", "at": "tick3", "file": "auto-tick", "volume": 0.45 },
+    { "scene": "s02", "at": "reveal", "file": "auto-buzz", "volume": 0.5 },
+    { "scene": "s02", "at": "fact", "file": "auto-ding", "volume": 0.45 }
+  ],
+  "captions": { "highlight": ["30 Tết", "29 Tết", "HeyBay"] },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "chat",
+      "header": "HeyBay · Vé máy bay",
+      "status": "đang hoạt động",
+      "clock": "23:58",
+      "dayLabel": "28 Tết",
+      "bg": { "file": "assets/bg-chat.jpg", "pos916": "50% 50%", "pos169": "50% 50%" },
+      "lines": [
+        { "who": "khach", "say": "Em ơi, còn vé về quê ngày ba mươi Tết không em?", "text": "Em ơi, còn vé về quê ngày 30 Tết không em?" },
+        {
+          "who": "heybay",
+          "say": "Dạ, năm nay không có ngày ba mươi Tết ạ.",
+          "text": "Dạ, năm nay không có ngày 30 Tết ạ.",
+          "fact": { "text": "Tháng Chạp năm Bính Ngọ chỉ có 29 ngày: giao thừa là tối 29 Tết (05/02/2027).", "source": "Bộ Nội vụ, TB 11483/TB-BNV" }
+        },
+        { "who": "khach", "say": "Ủa?", "react": { "text": "ỦA?!", "style": "shake" } }
+      ]
+    },
+    {
+      "id": "s02",
+      "type": "quiz",
+      "round": "CÂU 1/1",
+      "question": "Tết 2027 có ngày 30 Tết?",
+      "options": ["ĐÚNG", "SAI"],
+      "answer": "SAI",
+      "pick": "ĐÚNG",
+      "pickAt": "chắc chắn",
+      "countdown": 3,
+      "countdownAt": "Ba hai một",
+      "revealAt": "Sai rồi",
+      "fact": { "text": "Tháng Chạp năm Bính Ngọ chỉ có 29 ngày, giao thừa là tối 29 Tết.", "source": "Bộ Nội vụ, TB 11483/TB-BNV" },
+      "bg": { "file": "assets/bg-quiz.jpg", "pos916": "50% 50%", "pos169": "50% 50%" },
+      "react": [{ "text": "TRỜI ƠI!", "at": "Sai rồi", "style": "zoom" }],
+      "lines": [
+        { "who": "mc", "say": "Câu một. Tết hai không hai bảy có ngày ba mươi Tết không?" },
+        { "who": "thisinh", "say": "Có chứ, chắc chắn đúng!" },
+        { "who": "mc", "say": "Ba, hai, một. Sai rồi! Tháng Chạp năm Bính Ngọ chỉ có hai mươi chín ngày." }
+      ]
+    },
+    {
+      "id": "s03",
+      "type": "cta",
+      "speaker": "heybay",
+      "voice": "Cần đặt vé Tết cho đúng ngày? Nhắn Zalo trên màn hình để HeyBay báo giá và giữ chỗ cho anh chị.",
+      "bg": { "file": "assets/bg-chat.jpg", "pos916": "50% 50%", "pos169": "50% 60%" },
+      "sub": "Vé máy bay Tết",
+      "question": "Chọn đúng ngày\nđặt vé sớm cùng HeyBay",
+      "button": { "text": "Nhắn Zalo nhận báo giá", "showAt": "Nhắn Zalo" },
+      "hotline": { "label": "ZALO", "number": "", "showAt": "Zalo" }
+    }
+  ]
+}

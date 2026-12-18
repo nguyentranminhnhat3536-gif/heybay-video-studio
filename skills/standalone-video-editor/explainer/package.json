@@ -1,0 +1,6 @@
+{
+  "name": "explainer-template",
+  "private": true,
+  "type": "module",
+  "description": "Mẫu video giải thích sửa được tận gốc (NOI-DUNG.json). Không có phụ thuộc npm."
+}

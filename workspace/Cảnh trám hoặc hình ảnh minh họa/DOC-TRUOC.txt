@@ -1,0 +1,11 @@
+THƯ MỤC CẢNH TRÁM HOẶC HÌNH ẢNH MINH HỌA
+
+Bỏ vào đây: ảnh nền, ảnh minh họa, clip chèn (B-roll), cảnh trám.
+  - Dùng chung cho mọi video: bỏ thẳng vào thư mục này.
+  - Riêng cho 1 video: tạo thư mục con cùng tên với video trong SOURCE.
+
+Chỉ dùng ảnh / clip có quyền sử dụng:
+  ảnh tự chụp, ảnh công ty cấp, ảnh miễn phí thương mại (Pexels, Unsplash, Pixabay).
+Không dùng: ảnh có hộ chiếu nước khác, mặt người lạ nhìn rõ, logo thương hiệu khác, chữ nước ngoài đọc được.
+
+Không có ảnh? Nói với Claude: "Tìm giúp em ảnh nền cho video này" — Claude sẽ gửi danh sách để bạn chọn trước khi tải.

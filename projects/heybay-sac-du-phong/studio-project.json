@@ -1,0 +1,503 @@
+{
+  "slug": "heybay-sac-du-phong",
+  "title": "4 Quy Định Pin Sạc Dự Phòng Trên Máy Bay",
+  "status": "approved",
+  "aspect": "9:16",
+  "language": "vi",
+  "updatedAt": "2026-12-18T01:57:40.296Z",
+  "brand": {
+    "name": "HEYBAY TRAVEL",
+    "subtitle": "Heyday Global • Đại lý vé cấp 1",
+    "hotline": "036 503 6006",
+    "website": "heybay.vn • TP.HCM & Quảng Ngãi",
+    "primaryColor": "#00B884",
+    "bgColor": "#081526",
+    "fontFamily": "Be Vietnam Pro",
+    "showHeader": true,
+    "showFooter": true
+  },
+  "backdrop": {
+    "image": "",
+    "video": "",
+    "opacity": 0.46,
+    "showRadar": true
+  },
+  "adjustments": {
+    "filter": "none",
+    "brightness": 0,
+    "contrast": 0,
+    "saturation": 0,
+    "temp": 0,
+    "vignette": 0
+  },
+  "markers": [],
+  "audio": {
+    "voiceMode": "tts",
+    "voiceEngine": "piper-vi-female",
+    "captionStyle": "karaoke",
+    "voiceSpeed": 1.12,
+    "voiceFile": "",
+    "bgmEnabled": true,
+    "bgmFile": "",
+    "bgmVolume": 0.16,
+    "duck": true,
+    "fadeOut": 1.5,
+    "lufs": -14,
+    "sfxEnabled": true
+  },
+  "socialCaption": "⚠️ CẦM SẠC DỰ PHÒNG LÊN MÁY BAY — 4 QUY ĐỊNH BẮT BUỘC PHẢI BIẾT!\n\n✅ 1. TUYỆT ĐỐI CẤM KÝ GỬI: Chỉ mang trong hành lý xách tay.\n✅ 2. GIỚI HẠN: Tối đa 02 viên/khách (<100Wh mang tự do, 100–160Wh xin hãng, >160Wh cấm).\n✅ 3. CẤM SỬ DỤNG SUỐT CHUYẾN BAY: Không sạc máy/USB ghế, để túi ghế trước dễ quan sát.\n✅ 4. CHỐNG CHẬP MẠCH: Bọc túi chống sốc riêng hoặc dán cách điện đầu cực.\n\n📞 Hotline: 036 503 6006 • 🌐 heybay.vn",
+  "hookRationale": "Mở đầu trực tiếp bằng cảnh báo bị giữ lại cửa an ninh với pin sạc dự phòng — vấn đề 90% hành khách bay gặp phải.",
+  "totalDurationSec": 70.4,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "type": "hero-alert",
+      "badge": "⚠ CẢNH BÁO AN NINH HÀNG KHÔNG",
+      "badgeTone": "red",
+      "headline": "CẤM DÙNG SẠC DỰ PHÒNG\nTRÊN MÁY BAY!",
+      "subtext": "4 QUY ĐỊNH BẮT BUỘC • Vietnam Airlines & Vietjet",
+      "narration": "Cầm sạc dự phòng lên máy bay, coi chừng bị giữ lại cửa an ninh! Đây là 4 quy định mới nhất từ Vietnam Airlines và Vietjet mà ai chuẩn bị bay cũng phải biết.",
+      "caption": "4 quy định mới từ Vietnam Airlines & Vietjet\nmà ai chuẩn bị bay cũng phải biết.",
+      "formula": "",
+      "limitLabel": "",
+      "limitValue": "",
+      "cards": [],
+      "overlays": [],
+      "durationSec": 9.5,
+      "startSec": 0,
+      "endSec": 9.5,
+      "capOffsetSec": 0,
+      "capDurationSec": 0,
+      "bgImage": "",
+      "bgVideo": "",
+      "trimStartSec": 0,
+      "voicePartFile": "",
+      "animation": "slide-up",
+      "transition": "dissolve",
+      "transitionDur": 0.35,
+      "mirror": false,
+      "speed": 1,
+      "layout": {
+        "badge": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "headline": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "visual": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "cards": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "caption": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "scene-2",
+      "type": "compare",
+      "badge": "QUY ĐỊNH 01 / 04",
+      "badgeTone": "red",
+      "headline": "TUYỆT ĐỐI CẤM KÝ GỬI",
+      "subtext": "",
+      "narration": "Thứ nhất, tuyệt đối cấm để sạc dự phòng trong hành lý ký gửi. Bạn bắt buộc phải mang theo trong hành lý xách tay lên khoang hành khách.",
+      "caption": "1. Tuyệt đối CẤM ký gửi — bắt buộc mang\ntrong hành lý xách tay lên khoang khách.",
+      "formula": "",
+      "limitLabel": "",
+      "limitValue": "",
+      "cards": [
+        {
+          "tone": "red",
+          "tag": "✕ CẤM TUYỆT ĐỐI",
+          "title": "HÀNH LÝ KÝ GỬI",
+          "desc": "Không để pin Lithium dưới bụng máy bay — nguy cơ cháy nổ không thể xử lý kịp."
+        },
+        {
+          "tone": "green",
+          "tag": "✓ BẮT BUỘC MANG THEO",
+          "title": "HÀNH LÝ XÁCH TAY",
+          "desc": "Luôn mang trực tiếp lên khoang hành khách cùng người."
+        }
+      ],
+      "overlays": [],
+      "durationSec": 7.8,
+      "startSec": 9.5,
+      "endSec": 17.3,
+      "capOffsetSec": 0,
+      "capDurationSec": 0,
+      "bgImage": "",
+      "bgVideo": "",
+      "trimStartSec": 0,
+      "voicePartFile": "",
+      "animation": "slide-up",
+      "transition": "dissolve",
+      "transitionDur": 0.35,
+      "mirror": false,
+      "speed": 1,
+      "layout": {
+        "badge": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "headline": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "visual": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "cards": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "caption": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "scene-3",
+      "type": "meters",
+      "badge": "QUY ĐỊNH 02 / 04",
+      "badgeTone": "green",
+      "headline": "DUNG LƯỢNG & SỐ LƯỢNG",
+      "subtext": "",
+      "narration": "Thứ hai, mỗi hành khách được mang tối đa hai viên sạc dự phòng. Pin dưới một trăm oát giờ, tương đương khoảng hai mươi nghìn mili ampe giờ, được mang tự do. Từ một trăm đến một trăm sáu mươi oát giờ phải xin hãng trước, còn trên mức này bị cấm hoàn toàn.",
+      "caption": "2. Tối đa 02 viên/khách • Dưới 100Wh mang tự do\n100–160Wh xin hãng • Trên 160Wh CẤM.",
+      "formula": "Mẹo đổi nhanh: 20.000mAh × 3.7V ÷ 1000 = 74Wh ✓ AN TOÀN",
+      "limitLabel": "Số lượng tối đa mỗi khách",
+      "limitValue": "02 VIÊN",
+      "cards": [
+        {
+          "tone": "green",
+          "title": "< 100Wh",
+          "tag": "✓ MANG TỰ DO",
+          "barPct": 58
+        },
+        {
+          "tone": "amber",
+          "title": "100 – 160Wh",
+          "tag": "! XIN HÃNG TRƯỚC",
+          "barPct": 78
+        },
+        {
+          "tone": "red",
+          "title": "> 160Wh",
+          "tag": "✕ CẤM HOÀN TOÀN",
+          "barPct": 100
+        }
+      ],
+      "overlays": [],
+      "durationSec": 18.1,
+      "startSec": 17.3,
+      "endSec": 35.4,
+      "capOffsetSec": 0,
+      "capDurationSec": 0,
+      "bgImage": "",
+      "bgVideo": "",
+      "trimStartSec": 0,
+      "voicePartFile": "",
+      "animation": "slide-up",
+      "transition": "dissolve",
+      "transitionDur": 0.35,
+      "mirror": false,
+      "speed": 1,
+      "layout": {
+        "badge": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "headline": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "visual": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "cards": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "caption": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "scene-4",
+      "type": "checklist",
+      "badge": "QUY ĐỊNH 03 & 04 / 04",
+      "badgeTone": "amber",
+      "headline": "TRÊN KHOANG & ĐÓNG GÓI",
+      "subtext": "",
+      "narration": "Thứ ba, nghiêm cấm sử dụng trong suốt chuyến bay. Không sạc điện thoại, không cắm cổng U S B trên ghế, và phải lấy pin ra để ở túi ghế phía trước cho dễ quan sát. Thứ tư, chống chập mạch bằng cách bỏ mỗi viên vào túi chống sốc riêng, hộp gốc, hoặc dán băng keo cách điện đầu cực hở.",
+      "caption": "3–4. Cấm dùng trên khoang, để túi ghế trước\nvà bọc túi chống sốc riêng chống chập mạch.",
+      "formula": "",
+      "limitLabel": "",
+      "limitValue": "",
+      "cards": [
+        {
+          "tone": "red",
+          "icon": "✕",
+          "title": "CẤM SỬ DỤNG SUỐT CHUYẾN BAY",
+          "desc": "Không sạc điện thoại, máy tính bảng và không cắm cổng USB ghế để sạc ngược pin."
+        },
+        {
+          "tone": "amber",
+          "icon": "!",
+          "title": "ĐỂ TÚI GHẾ TRƯỚC DỄ QUAN SÁT",
+          "desc": "Lấy sạc dự phòng ra khỏi balo để phát hiện ngay nếu quá nhiệt hoặc bốc khói."
+        },
+        {
+          "tone": "green",
+          "icon": "✓",
+          "title": "CHỐNG CHẬP MẠCH ĐẦU CỰC",
+          "desc": "Bỏ mỗi viên vào túi chống sốc riêng, hộp gốc hoặc dán băng keo cách điện cực hở."
+        }
+      ],
+      "overlays": [],
+      "durationSec": 20.6,
+      "startSec": 35.4,
+      "endSec": 56,
+      "capOffsetSec": 0,
+      "capDurationSec": 0,
+      "bgImage": "",
+      "bgVideo": "",
+      "trimStartSec": 0,
+      "voicePartFile": "",
+      "animation": "slide-up",
+      "transition": "dissolve",
+      "transitionDur": 0.35,
+      "mirror": false,
+      "speed": 1,
+      "layout": {
+        "badge": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "headline": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "visual": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "cards": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "caption": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "scene-5",
+      "type": "cta",
+      "badge": "📌 LƯU NGAY CHO CHUYẾN BAY SẮP TỚI",
+      "badgeTone": "green",
+      "headline": "HEYBAY TRAVEL",
+      "subtext": "Tổng Đại Lý Vé Máy Bay Cấp 1 • Heyday Global",
+      "narration": "Lưu ngay video này cho chuyến bay sắp tới. Cần đặt vé nội địa, quốc tế hay tư vấn thủ tục bay trọn gói, nhắn ngay cho Heybay qua hotline không ba sáu, năm không ba, sáu không không sáu nhé!",
+      "caption": "Đặt vé & hỗ trợ thủ tục trọn gói:\nNhắn HEYBAY • Hotline 036 503 6006",
+      "formula": "",
+      "limitLabel": "",
+      "limitValue": "",
+      "cards": [
+        {
+          "tone": "green",
+          "title": "Đặt vé nội địa & quốc tế giá tốt"
+        },
+        {
+          "tone": "green",
+          "title": "Vé đoàn, du học & doanh nghiệp"
+        },
+        {
+          "tone": "green",
+          "title": "Hỗ trợ thủ tục bay & hành lý trọn gói"
+        }
+      ],
+      "overlays": [],
+      "durationSec": 14.4,
+      "startSec": 56,
+      "endSec": 70.4,
+      "capOffsetSec": 0,
+      "capDurationSec": 0,
+      "bgImage": "",
+      "bgVideo": "",
+      "trimStartSec": 0,
+      "voicePartFile": "",
+      "animation": "slide-up",
+      "transition": "dissolve",
+      "transitionDur": 0.35,
+      "mirror": false,
+      "speed": 1,
+      "layout": {
+        "badge": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "headline": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "visual": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "cards": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        },
+        "caption": {
+          "dx": 0,
+          "dy": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "color": "",
+          "visible": true
+        }
+      }
+    }
+  ],
+  "chatHistory": [],
+  "previousSnapshot": null,
+  "artifacts": {
+    "mp4": "",
+    "capcutDir": ""
+  }
+}
