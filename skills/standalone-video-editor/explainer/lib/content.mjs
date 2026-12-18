@@ -205,10 +205,10 @@ export function validateContent(c, proj) {
   if (b.logo && !fileExists(b.logo)) errors.push(`Không thấy file logo: ${b.logo}`);
 
   const v = c.voice || {};
-  if (!['edge-tts', 'stub'].includes(v.engine)) errors.push('voice.engine chỉ nhận "edge-tts" (giọng thật) hoặc "stub" (giọng giả để thử, không cần mạng).');
+  if (!['edge-tts', 'elevenlabs', 'openai', 'stub'].includes(v.engine)) errors.push('voice.engine chỉ nhận "edge-tts", "elevenlabs", "openai" hoặc "stub".');
   if (!v.voice || typeof v.voice !== 'string') errors.push('voice.voice thiếu (VD vi-VN-HoaiMyNeural).');
   if (v.pitch !== undefined && !/^[+-]\d{1,3}Hz$/.test(String(v.pitch))) errors.push('voice.pitch phải có dạng +0Hz, -12Hz hoặc +20Hz.');
-  if (!/^[+-]\d{1,3}%$/.test(String(v.rate ?? ''))) errors.push('voice.rate phải có dạng +8% hoặc -10%.');
+  if (!/^[+-]\d{1,3}%$/.test(String(v.rate ?? ''))) errors.push('voice.rate phải có dạng +5% hoặc -10%.');
 
   if (c.theme !== undefined && !THEMES.includes(c.theme)) errors.push('theme chỉ nhận glass (mặc định, giữ diện mạo cũ) hoặc pop (sáng, vui, chữ viền dày).');
   const cast = c.cast && typeof c.cast === 'object' && !Array.isArray(c.cast) ? c.cast : {};
@@ -221,8 +221,10 @@ export function validateContent(c, proj) {
       continue;
     }
     if (typeof mm.name !== 'string' || !mm.name.trim()) errors.push(`${ct}.name phải là tên hiện trên chat (không để trống).`);
-    if (!/^[a-z]{2,3}-[A-Z]{2}(-[A-Za-z]+)?-[A-Za-z]+Neural$/.test(String(mm.voice))) errors.push(`${ct}.voice phải là tên giọng edge-tts (VD vi-VN-NamMinhNeural), đang là "${mm.voice ?? ''}".`);
-    else if (/^vi-VN-/.test(mm.voice) && !VI_VOICES.includes(mm.voice)) errors.push(`${ct}.voice: tiếng Việt chỉ có ${VI_VOICES.join(' và ')}.`);
+    if (v.engine === 'edge-tts') {
+      if (!/^[a-z]{2,3}-[A-Z]{2}(-[A-Za-z]+)?-[A-Za-z]+Neural$/.test(String(mm.voice))) errors.push(`${ct}.voice phải là tên giọng edge-tts (VD vi-VN-NamMinhNeural), đang là "${mm.voice ?? ''}".`);
+      else if (/^vi-VN-/.test(mm.voice) && !VI_VOICES.includes(mm.voice)) errors.push(`${ct}.voice: tiếng Việt chỉ có ${VI_VOICES.join(' và ')}.`);
+    }
     if (!/^[+-]\d{1,3}%$/.test(String(mm.rate))) errors.push(`${ct}.rate phải có dạng +6% hoặc -10%.`);
     if (!/^[+-]\d{1,3}Hz$/.test(String(mm.pitch))) errors.push(`${ct}.pitch phải có dạng +0Hz, -12Hz hoặc +20Hz.`);
     if (!['left', 'right'].includes(mm.side)) errors.push(`${ct}.side chỉ nhận left hoặc right (bên bong bóng chat).`);

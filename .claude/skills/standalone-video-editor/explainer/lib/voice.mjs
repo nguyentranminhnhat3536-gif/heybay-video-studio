@@ -77,6 +77,83 @@ function edgeTtsCommands() {
   return cmds;
 }
 
+/** Chuỗi xử lý giọng đọc phòng thu (48kHz / 192kbps): lọc ù, ấm giọng, sáng tiếng Việt, giảm xì s/x, nén mượt, cắt im lặng thừa đầu câu. */
+const STUDIO_VOICE_FILTER =
+  'highpass=f=80,' +
+  'equalizer=f=180:width_type=o:width=1.2:g=2.0,' +
+  'equalizer=f=3200:width_type=o:width=1.5:g=2.2,' +
+  'equalizer=f=6800:width_type=o:width=1.0:g=-1.8,' +
+  'acompressor=threshold=-18dB:ratio=2.5:attack=12:release=120:makeup=1.5,' +
+  'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,' +
+  'aresample=48000';
+
+function polishVoiceFile(rawFile, outFile) {
+  const polished = outFile + '.polished.mp3';
+  run('ffmpeg', [
+    '-loglevel', 'error', '-y',
+    '-i', rawFile,
+    '-af', STUDIO_VOICE_FILTER,
+    '-c:a', 'libmp3lame', '-b:a', '192k', '-ac', '1', '-ar', '48000',
+    polished,
+  ]);
+  fs.renameSync(polished, outFile);
+  if (rawFile !== outFile) fs.rmSync(rawFile, { force: true });
+}
+
+async function synthElevenLabs(vs, text, outFile, log) {
+  const apiKey = process.env.ELEVENLABS_API_KEY;
+  if (!apiKey) {
+    log?.('  Không có ELEVENLABS_API_KEY -> tự chuyển sang edge-tts (Studio Vocal Master).');
+    return synthEdge(vs, text, outFile, log);
+  }
+  const voiceId = vs.voiceId || process.env.ELEVENLABS_VOICE_ID || '21m00Tcm4TlvDq8ikWAM';
+  const modelId = vs.model || 'eleven_multilingual_v2';
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`, {
+    method: 'POST',
+    headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+    body: JSON.stringify({
+      text,
+      model_id: modelId,
+      voice_settings: { stability: 0.45, similarity_boost: 0.78, style: 0.25, use_speaker_boost: true },
+    }),
+  });
+  if (!res.ok) throw new Error(`ElevenLabs TTS lỗi (${res.status}): ${(await res.text()).slice(0, 200)}`);
+  const raw = outFile + '.raw.mp3';
+  fs.writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
+  polishVoiceFile(raw, outFile);
+}
+
+async function synthOpenAI(vs, text, outFile, log) {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    log?.('  Không có OPENAI_API_KEY -> tự chuyển sang edge-tts (Studio Vocal Master).');
+    return synthEdge(vs, text, outFile, log);
+  }
+  const model = vs.model || 'gpt-4o-mini-tts';
+  const voice = vs.openaiVoice || 'coral';
+  const res = await fetch('https://api.openai.com/v1/audio/speech', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      voice,
+      input: text,
+      instructions: 'Đọc tiếng Việt tự nhiên, thân thiện như nhân viên tư vấn vé máy bay đang trò chuyện, nhấn nhá rõ ràng, không đọc đều đều như robot.',
+      response_format: 'mp3',
+    }),
+  });
+  if (!res.ok) throw new Error(`OpenAI TTS lỗi (${res.status}): ${(await res.text()).slice(0, 200)}`);
+  const raw = outFile + '.raw.mp3';
+  fs.writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
+  polishVoiceFile(raw, outFile);
+}
+
+async function synthByEngine(engine, vs, text, outFile, log) {
+  if (engine === 'elevenlabs') return synthElevenLabs(vs, text, outFile, log);
+  if (engine === 'openai') return synthOpenAI(vs, text, outFile, log);
+  return synthEdge(vs, text, outFile, log);
+}
+
 async function synthEdge(vs, text, outFile, log) {
   const cmds = edgeTtsCommands();
   if (!cmds.length) throw new Error('Không thấy edge-tts (cần uvx hoặc edge-tts). Cài uv/edge-tts, hoặc đặt voice.engine = "stub" để thử không cần mạng.');
@@ -92,7 +169,7 @@ async function synthEdge(vs, text, outFile, log) {
       const r = run(base[0], [...base.slice(1), '--voice', vs.voice, `--rate=${vs.rate}`, ...(vs.pitch ? [`--pitch=${vs.pitch}`] : []), '--text', text, '--write-media', tmp], { allowFail: true, timeout: 120000 });
       const ok = fs.existsSync(tmp) && fs.statSync(tmp).size > 2000 && ffprobeDuration(tmp) > 0.3;
       if (ok) {
-        fs.renameSync(tmp, outFile);
+        polishVoiceFile(tmp, outFile);
         return;
       }
       lastErr = String(r.stderr || r.stdout || '').trim().slice(-300);
@@ -139,15 +216,15 @@ async function synthLines(proj, content, s, st, { force, log }) {
       const r = resolveVoice(content, l.who);
       log?.(`  dòng thoại (${l.who}, ${r.voice} ${r.rate} ${r.pitch || '+0Hz'}): ${norm(l.say).slice(0, 48)}`);
       if (stub) writeJson(wf, synthStub(norm(l.say), file));
-      else await synthEdge(r, norm(l.say), file, log);
+      else await synthByEngine(content.voice.engine, r, norm(l.say), file, log);
       stat.synth++;
     }
     clips.push({ file, dur: ffprobeDuration(file), words: stub ? readJson(wf).words : null });
   }
   const n = clips.length;
-  const parts = clips.map((_, k) => `[${k}:a]aresample=24000,aformat=sample_fmts=fltp:channel_layouts=mono${k < n - 1 ? `,apad=pad_dur=${LINE_GAP}` : ''}[a${k}]`);
+  const parts = clips.map((_, k) => `[${k}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=mono${k < n - 1 ? `,apad=pad_dur=${LINE_GAP}` : ''}[a${k}]`);
   const out = voiceFile(proj, s);
-  run('ffmpeg', ['-loglevel', 'error', '-y', ...clips.flatMap((c) => ['-i', c.file]), '-filter_complex', `${parts.join(';')};${clips.map((_, k) => `[a${k}]`).join('')}concat=n=${n}:v=0:a=1[out]`, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '64k', '-ac', '1', '-ar', '24000', out]);
+  run('ffmpeg', ['-loglevel', 'error', '-y', ...clips.flatMap((c) => ['-i', c.file]), '-filter_complex', `${parts.join(';')};${clips.map((_, k) => `[a${k}]`).join('')}concat=n=${n}:v=0:a=1[out]`, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '192k', '-ac', '1', '-ar', '48000', out]);
   let t = 0;
   const lines = s.lines.map((l, i) => {
     const start = Number(t.toFixed(3));
@@ -198,7 +275,7 @@ export async function ensureVoices(proj, content, opts = {}) {
         const { words, dur } = synthStub(s.voice, file);
         writeJson(wordsFile(proj, s), { voiceHash: st.hash, source: 'stub', dur, words, silences: null });
       } else {
-        await synthEdge({ ...sp, pitch: s.speaker ? sp.pitch : content.voice.pitch }, norm(s.voice), file, opts.log);
+        await synthByEngine(content.voice.engine, { ...sp, pitch: s.speaker ? sp.pitch : content.voice.pitch }, norm(s.voice), file, opts.log);
         fs.rmSync(wordsFile(proj, s), { force: true }); // mốc từ cũ không còn đúng
       }
     }

@@ -1,13 +1,13 @@
 {
   "mcpServers": {
-    "ai-video-editor-kit": {
+    "heybay-video-studio": {
       "command": "node",
-      "args": ["/ABSOLUTE/PATH/TO/ai-video-editor-kit/mcp/server.mjs"],
+      "args": ["/ABSOLUTE/PATH/TO/heybay-video-studio/mcp/server.mjs"],
       "env": {
-        "GROQ_API_KEY": "",
+        "ELEVENLABS_API_KEY": "",
         "OPENAI_API_KEY": "",
         "GEMINI_API_KEY": "",
-        "ELEVENLABS_API_KEY": ""
+        "GROQ_API_KEY": ""
       }
     }
   }
