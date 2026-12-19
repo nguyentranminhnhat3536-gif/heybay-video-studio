@@ -1,7 +1,7 @@
 # Style 2 — Đúng hay Sai?
 
 - **Demo**: `Documents\Video-Sale\STYLE MẪU\2 - Đúng hay Sai.mp4` (khoảng 1 phút, dọc 9:16).
-- **Cảm giác**: hồi hộp như game show; người xem tự trả lời theo và comment đáp án.
+- **Cảm giác**: hồi hộp như game show; người xem tự trả lời theo rồi so đáp án.
 - **Hợp khi**: chủ đề có 3 hiểu lầm phổ biến (VD "Tết có ngày 30?", "cao điểm chỉ vài ngày?", "vé rẻ cứ chuyển khoản?").
 
 ## Cấu trúc (format 8 trong `sales-script-writer/references/sales-formats.md`)

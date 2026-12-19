@@ -157,9 +157,10 @@
         }
       ],
       "bg": {
-        "file": "assets/bg-san-khau.jpg",
-        "pos916": "60% 60%",
-        "pos169": "50% 62%",
+        "file": "assets/hb10-den-long-tet.jpg",
+        "video": "assets/hb10-den-long-tet.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
         "bw": false
       },
       "kicker": "Game show 3 câu · Vé Tết 2027",
@@ -208,9 +209,10 @@
         "source": "Lịch nghỉ Tết 2027 · Bộ Nội vụ"
       },
       "bg": {
-        "file": "assets/bg-san-khau.jpg",
-        "pos916": "50% 60%",
-        "pos169": "50% 62%",
+        "file": "assets/hb11-trang-tri-tet.jpg",
+        "video": "assets/hb11-trang-tri-tet.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
         "bw": false
       },
       "lines": [
@@ -272,9 +274,10 @@
         "source": "Vietnam Airlines · 20/08/2026"
       },
       "bg": {
-        "file": "assets/bg-san-khau.jpg",
-        "pos916": "40% 60%",
-        "pos169": "50% 62%",
+        "file": "assets/hb01-san-bay-sanh.jpg",
+        "video": "assets/hb01-san-bay-sanh.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
         "bw": false
       },
       "lines": [
@@ -335,9 +338,10 @@
         "source": "Công an tỉnh Quảng Ninh · 08/01/2026"
       },
       "bg": {
-        "file": "assets/bg-cau-cuoi.jpg",
+        "file": "assets/hb08-pho-co-ven-song-dem.jpg",
+        "video": "assets/hb08-pho-co-ven-song-dem.mp4",
         "pos916": "50% 50%",
-        "pos169": "50% 48%",
+        "pos169": "50% 50%",
         "bw": false
       },
       "lines": [
@@ -375,9 +379,10 @@
       "speaker": "mc",
       "voice": "Anh chị đúng được mấy câu? Muốn đặt vé Tết không sai câu nào, nhắn Zalo trên màn hình để HeyBay báo giá hôm nay nhé.",
       "bg": {
-        "file": "assets/bg-cta.jpg",
-        "pos916": "38% 50%",
-        "pos169": "50% 40%",
+        "file": "assets/hb02-cua-so-may-bay-1.jpg",
+        "video": "assets/hb02-cua-so-may-bay-1.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
         "bw": false
       },
       "logo": "",
@@ -393,5 +398,6 @@
         "showAt": "trên màn hình"
       }
     }
-  ]
+  ],
+  "look": "film"
 }

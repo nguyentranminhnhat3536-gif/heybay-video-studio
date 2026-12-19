@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "slug": "mau-3-meo-san-ve",
+  "title": "Mẫu style 3 HeyBay — 3 mẹo săn vé",
+  "aspects": [
+    "16:9"
+  ],
+  "theme": "pop",
+  "brand": {
+    "primary": "#32B67A",
+    "button": "#2F9E1F",
+    "primaryLight": "#7FD8A8",
+    "bgDark": "#0A261B",
+    "danger": "#EF4444",
+    "fontHeading": "Montserrat",
+    "fontBody": "Be Vietnam Pro",
+    "logo": "assets/logo.png",
+    "hotline": "0365 036 006",
+    "source": "https://heybay.vn",
+    "bar": {
+      "enabled": true,
+      "tagline": "Săn vé rẻ, bay thật dễ · Hỗ trợ 0h–24h",
+      "right": "Zalo 0365 036 006",
+      "style": "zalo"
+    },
+    "bgOverlay": "neutral"
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+10%",
+    "vocab": [
+      "HeyBay",
+      "Zalo",
+      "giữ chỗ",
+      "cao điểm",
+      "tháng Chạp"
+    ]
+  },
+  "music": {
+    "file": "auto",
+    "volume": 0.5,
+    "duck": true,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    {
+      "scene": "s01",
+      "at": "stamp",
+      "file": "auto-thump",
+      "volume": 0.45
+    },
+    {
+      "scene": "s02",
+      "at": "react1",
+      "file": "auto-scratch",
+      "volume": 0.35
+    },
+    {
+      "scene": "s03",
+      "at": "chip",
+      "file": "auto-ding",
+      "volume": 0.35
+    },
+    {
+      "scene": "s04",
+      "at": "chip",
+      "file": "auto-ding",
+      "volume": 0.35
+    }
+  ],
+  "captions": {
+    "highlight": [
+      "3 mẹo",
+      "24 giờ",
+      "hơn 50 hãng",
+      "cả tháng",
+      "22/01",
+      "20/02",
+      "HeyBay",
+      "Zalo"
+    ]
+  },
+  "post": {
+    "caption": [
+      "3 mẹo săn vé mà ai hay bay cũng nên biết: giữ chỗ 24 giờ, so sánh nhiều hãng, đặt sớm mùa cao điểm.",
+      "Lưu lại cho chuyến sau nhé. Cần báo giá hôm nay: nhắn HeyBay.",
+      "Zalo/Hotline: 0365 036 006",
+      "",
+      "#HeyBay #VeMayBay #MeoSanVe"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook-board",
+      "voice": "Ba mẹo săn vé mà người hay bay ít khi chia sẻ. Lưu lại ngay nhé.",
+      "captionOverrides": [
+        {
+          "say": "Ba mẹo",
+          "show": "3 mẹo"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb01-san-bay-sanh.jpg",
+        "video": "assets/hb01-san-bay-sanh.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "kicker": "Mẹo đặt vé · Lưu lại dùng dần",
+      "board": {
+        "head": [
+          "MẸO",
+          "KẾT QUẢ"
+        ],
+        "rows": [
+          [
+            "MẸO 1 · GIỮ CHỖ",
+            "?"
+          ],
+          [
+            "MẸO 2 · SO SÁNH",
+            "?"
+          ],
+          [
+            "MẸO 3 · ĐẶT SỚM",
+            "?"
+          ]
+        ]
+      },
+      "stamp": {
+        "text": "3 MẸO SĂN VÉ",
+        "showAt": "Lưu lại"
+      }
+    },
+    {
+      "id": "s02",
+      "type": "card",
+      "voice": "Mẹo một: chưa chốt lịch thì khoan thanh toán. HeyBay giữ chỗ miễn phí trong hai mươi bốn giờ để anh chị cân nhắc.",
+      "captionOverrides": [
+        {
+          "say": "Mẹo một",
+          "show": "Mẹo 1"
+        },
+        {
+          "say": "hai mươi bốn giờ",
+          "show": "24 giờ"
+        }
+      ],
+      "react": [
+        {
+          "text": "KHOAN ĐÃ!",
+          "at": "khoan thanh toán",
+          "style": "pop"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb06-ngoi-cho-san-bay.jpg",
+        "video": "assets/hb06-ngoi-cho-san-bay.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "kicker": "Mẹo",
+      "name": "GIỮ CHỖ",
+      "watermark": "24H",
+      "counter": "1/3",
+      "chip": {
+        "text": "MIỄN PHÍ 24 GIỜ",
+        "showAt": "giữ chỗ miễn phí"
+      },
+      "line1": "Chưa chốt lịch bay?",
+      "line2": "Giữ chỗ trước, cân nhắc trong 24 giờ",
+      "linesAt": "giữ chỗ miễn phí +0.4",
+      "badge": {
+        "text": "24H",
+        "showAt": "hai mươi bốn giờ"
+      }
+    },
+    {
+      "id": "s03",
+      "type": "card",
+      "voice": "Mẹo hai: đừng chỉ xem một hãng. HeyBay so sánh từ hơn năm mươi hãng hàng không cùng lúc.",
+      "captionOverrides": [
+        {
+          "say": "Mẹo hai",
+          "show": "Mẹo 2"
+        },
+        {
+          "say": "năm mươi",
+          "show": "50"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb05-ong-long-len-may-bay.jpg",
+        "video": "assets/hb05-ong-long-len-may-bay.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "kicker": "Mẹo",
+      "name": "SO SÁNH",
+      "watermark": "50+",
+      "counter": "2/3",
+      "chip": {
+        "text": "HƠN 50 HÃNG",
+        "showAt": "so sánh"
+      },
+      "line1": "Đừng chỉ xem một hãng",
+      "line2": "So sánh nhiều hãng cùng lúc",
+      "linesAt": "so sánh +0.4",
+      "badge": {
+        "text": "",
+        "showAt": ""
+      }
+    },
+    {
+      "id": "s04",
+      "type": "card",
+      "voice": "Mẹo ba: mùa cao điểm thì đặt sớm. Cao điểm Tết hai không hai bảy kéo dài cả tháng, từ hai mươi hai tháng Một đến hai mươi tháng Hai.",
+      "captionOverrides": [
+        {
+          "say": "Mẹo ba",
+          "show": "Mẹo 3"
+        },
+        {
+          "say": "hai không hai bảy",
+          "show": "2027"
+        },
+        {
+          "say": "hai mươi hai tháng Một",
+          "show": "22/01"
+        },
+        {
+          "say": "hai mươi tháng Hai",
+          "show": "20/02"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb11-trang-tri-tet.jpg",
+        "video": "assets/hb11-trang-tri-tet.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "kicker": "Mẹo",
+      "name": "ĐẶT SỚM",
+      "watermark": "TẾT",
+      "counter": "3/3",
+      "chip": {
+        "text": "CAO ĐIỂM CẢ THÁNG",
+        "showAt": "cả tháng"
+      },
+      "line1": "Cao điểm Tết · Nguồn: Vietnam Airlines",
+      "line2": "22/01 – 20/02/2027",
+      "linesAt": "cả tháng +0.4",
+      "badge": {
+        "text": "",
+        "showAt": ""
+      }
+    },
+    {
+      "id": "s05",
+      "type": "cta",
+      "voice": "Muốn áp dụng cả ba mẹo, nhắn Zalo trên màn hình để HeyBay báo giá hôm nay nhé.",
+      "bg": {
+        "file": "assets/hb03-may-qua-cua-so.jpg",
+        "video": "assets/hb03-may-qua-cua-so.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "logo": "",
+      "sub": "Săn vé rẻ, bay thật dễ",
+      "question": "Áp dụng ngay\ncả 3 mẹo?",
+      "button": {
+        "text": "Nhắn HeyBay giữ chỗ",
+        "showAt": "nhắn Zalo"
+      },
+      "hotline": {
+        "label": "ZALO / HOTLINE",
+        "number": "",
+        "showAt": "trên màn hình"
+      }
+    }
+  ],
+  "look": "film"
+}

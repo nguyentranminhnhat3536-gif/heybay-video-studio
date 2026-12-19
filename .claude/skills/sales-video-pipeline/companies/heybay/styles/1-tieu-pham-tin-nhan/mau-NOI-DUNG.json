@@ -133,9 +133,10 @@
       "clock": "23:58",
       "dayLabel": "28 Tết",
       "bg": {
-        "file": "assets/bg-chat.jpg",
-        "pos916": "50% 45%",
-        "pos169": "50% 42%",
+        "file": "assets/hb06-ngoi-cho-san-bay.jpg",
+        "video": "assets/hb06-ngoi-cho-san-bay.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
         "bw": false
       },
       "lines": [
@@ -239,9 +240,10 @@
         }
       ],
       "bg": {
-        "file": "assets/bg-cta.jpg",
-        "pos916": "38% 50%",
-        "pos169": "50% 40%",
+        "file": "assets/hb03-may-qua-cua-so.jpg",
+        "video": "assets/hb03-may-qua-cua-so.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
         "bw": false
       },
       "logo": "",
@@ -257,5 +259,6 @@
         "showAt": "trên màn hình"
       }
     }
-  ]
+  ],
+  "look": "film"
 }

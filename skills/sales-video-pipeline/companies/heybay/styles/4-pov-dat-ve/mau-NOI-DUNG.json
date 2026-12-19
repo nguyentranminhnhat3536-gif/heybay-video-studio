@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "slug": "mau-pov-dat-ve",
+  "title": "Mẫu style 4 HeyBay — POV: những tình huống đặt vé ai cũng gặp",
+  "aspects": [
+    "16:9"
+  ],
+  "theme": "pop",
+  "brand": {
+    "primary": "#32B67A",
+    "button": "#2F9E1F",
+    "primaryLight": "#7FD8A8",
+    "bgDark": "#0A261B",
+    "danger": "#EF4444",
+    "fontHeading": "Montserrat",
+    "fontBody": "Be Vietnam Pro",
+    "logo": "assets/logo.png",
+    "hotline": "0365 036 006",
+    "source": "https://heybay.vn",
+    "bar": {
+      "enabled": true,
+      "tagline": "Săn vé rẻ, bay thật dễ · Hỗ trợ 0h–24h",
+      "right": "Zalo 0365 036 006",
+      "style": "zalo"
+    },
+    "bgOverlay": "neutral"
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+10%",
+    "vocab": [
+      "HeyBay",
+      "Zalo",
+      "OTP",
+      "mã đặt chỗ",
+      "đổi giờ bay"
+    ]
+  },
+  "music": {
+    "file": "auto",
+    "volume": 0.5,
+    "duck": true,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    {
+      "scene": "s01",
+      "at": "stamp",
+      "file": "auto-thump",
+      "volume": 0.45
+    },
+    {
+      "scene": "s02",
+      "at": "react1",
+      "file": "auto-scratch",
+      "volume": 0.35
+    },
+    {
+      "scene": "s03",
+      "at": "react1",
+      "file": "auto-scratch",
+      "volume": 0.35
+    },
+    {
+      "scene": "s04",
+      "at": "react1",
+      "file": "auto-scratch",
+      "volume": 0.35
+    }
+  ],
+  "captions": {
+    "highlight": [
+      "POV",
+      "OTP",
+      "mã đặt chỗ",
+      "0h–24h",
+      "24 giờ",
+      "HeyBay",
+      "Zalo"
+    ]
+  },
+  "post": {
+    "caption": [
+      "POV: 3 tình huống đặt vé ai cũng từng gặp. Bạn từng gặp chuyện giống vậy chưa?",
+      "Kể cho HeyBay nghe ở phần bình luận nhé. Cần đặt vé hoặc đổi vé: nhắn HeyBay, hỗ trợ 0h–24h.",
+      "Zalo/Hotline: 0365 036 006",
+      "",
+      "#HeyBay #VeMayBay #POV"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook-board",
+      "voice": "Ba tình huống đặt vé ai cũng từng gặp. Bạn đã gặp cái nào chưa?",
+      "captionOverrides": [
+        {
+          "say": "Ba tình huống",
+          "show": "3 tình huống"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb01-san-bay-sanh.jpg",
+        "video": "assets/hb01-san-bay-sanh.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "kicker": "POV · Chuyện đặt vé",
+      "board": {
+        "head": [
+          "TÌNH HUỐNG",
+          "XỬ LÝ"
+        ],
+        "rows": [
+          [
+            "VÉ RẺ BẤT NGỜ",
+            "?"
+          ],
+          [
+            "ĐỔI GIỜ BAY ĐÊM",
+            "?"
+          ],
+          [
+            "SỢ HẾT VÉ",
+            "?"
+          ]
+        ]
+      },
+      "stamp": {
+        "text": "BẠN GẶP CHƯA?",
+        "showAt": "gặp cái nào"
+      }
+    },
+    {
+      "id": "s02",
+      "type": "point",
+      "voice": "Tình huống một: thấy vé Tết rẻ bất ngờ trên mạng, người bán giục chuyển khoản ngay. Dừng lại! Không đọc mã OTP cho ai, và tự tra mã đặt chỗ trên trang của hãng.",
+      "captionOverrides": [
+        {
+          "say": "Tình huống một",
+          "show": "POV 1"
+        }
+      ],
+      "react": [
+        {
+          "text": "DỪNG LẠI!",
+          "at": "Dừng lại",
+          "style": "shake"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb10-den-long-tet.jpg",
+        "video": "assets/hb10-den-long-tet.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "label": "POV 1/3",
+      "title": "Thấy vé Tết\n**rẻ bất ngờ** trên mạng",
+      "body": "Người bán giục chuyển khoản ngay",
+      "bodyAt": "người bán giục",
+      "panel": "proof",
+      "panelAt": "Không đọc mã",
+      "proof": {
+        "source": "Công an tỉnh Quảng Ninh · 08/01/2026",
+        "quote": "Không đọc mã OTP cho ai. Tự nhập mã đặt chỗ trên trang chính thức của hãng.",
+        "note": ""
+      }
+    },
+    {
+      "id": "s03",
+      "type": "point",
+      "voice": "Tình huống hai: mười một giờ đêm cần đổi giờ bay, không biết hỏi ai. Bình tĩnh! HeyBay hỗ trợ không giờ đến hai mươi bốn giờ, kiểm tra điều kiện vé giúp anh chị.",
+      "captionOverrides": [
+        {
+          "say": "Tình huống hai",
+          "show": "POV 2"
+        },
+        {
+          "say": "mười một giờ đêm",
+          "show": "11 giờ đêm"
+        },
+        {
+          "say": "không giờ đến hai mươi bốn giờ",
+          "show": "0h–24h"
+        }
+      ],
+      "react": [
+        {
+          "text": "BÌNH TĨNH!",
+          "at": "Bình tĩnh",
+          "style": "pop"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb08-pho-co-ven-song-dem.jpg",
+        "video": "assets/hb08-pho-co-ven-song-dem.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "label": "POV 2/3",
+      "title": "11 giờ đêm cần\n**đổi giờ bay**",
+      "body": "Không biết hỏi ai lúc này",
+      "bodyAt": "không biết hỏi ai",
+      "panel": "proof",
+      "panelAt": "HeyBay hỗ trợ",
+      "proof": {
+        "source": "HeyBay · Dịch vụ đặt vé",
+        "quote": "Hỗ trợ 0h–24h qua Zalo, kể cả cuối tuần và ngày lễ. HeyBay kiểm tra điều kiện vé giúp anh chị.",
+        "note": ""
+      }
+    },
+    {
+      "id": "s04",
+      "type": "point",
+      "voice": "Tình huống ba: chưa chốt lịch nghỉ mà sợ hết vé. Khỏi lo! HeyBay giữ chỗ miễn phí hai mươi bốn giờ để cả nhà cân nhắc.",
+      "captionOverrides": [
+        {
+          "say": "Tình huống ba",
+          "show": "POV 3"
+        },
+        {
+          "say": "hai mươi bốn giờ",
+          "show": "24 giờ"
+        }
+      ],
+      "react": [
+        {
+          "text": "KHỎI LO!",
+          "at": "Khỏi lo",
+          "style": "zoom"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb07-hoang-hon-nui-da-voi.jpg",
+        "video": "assets/hb07-hoang-hon-nui-da-voi.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "label": "POV 3/3",
+      "title": "Chưa chốt lịch nghỉ\nmà **sợ hết vé**",
+      "body": "Đặt luôn thì sợ đổi, chờ thì sợ hết",
+      "bodyAt": "chưa chốt lịch",
+      "panel": "proof",
+      "panelAt": "giữ chỗ miễn phí",
+      "proof": {
+        "source": "HeyBay · Dịch vụ đặt vé",
+        "quote": "Giữ chỗ miễn phí trong 24 giờ để anh chị cân nhắc trước khi thanh toán.",
+        "note": ""
+      }
+    },
+    {
+      "id": "s05",
+      "type": "cta",
+      "voice": "Bạn từng gặp chuyện giống vậy chưa? Kể cho HeyBay nghe nhé. Cần đặt vé, nhắn Zalo trên màn hình.",
+      "bg": {
+        "file": "assets/hb02-cua-so-may-bay-1.jpg",
+        "video": "assets/hb02-cua-so-may-bay-1.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "logo": "",
+      "sub": "Hỗ trợ 0h–24h",
+      "question": "Bạn từng gặp\nchuyện giống vậy?",
+      "button": {
+        "text": "Kể cho HeyBay nghe",
+        "showAt": "Kể"
+      },
+      "hotline": {
+        "label": "ZALO / HOTLINE",
+        "number": "",
+        "showAt": "trên màn hình"
+      }
+    }
+  ],
+  "look": "film"
+}

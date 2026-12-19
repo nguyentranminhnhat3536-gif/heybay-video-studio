@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "slug": "mau-lich-bay-cao-diem",
+  "title": "Mẫu style 5 HeyBay — Lịch bay mùa cao điểm (ví dụ: Tết 2027)",
+  "aspects": [
+    "16:9"
+  ],
+  "theme": "pop",
+  "brand": {
+    "primary": "#32B67A",
+    "button": "#2F9E1F",
+    "primaryLight": "#7FD8A8",
+    "bgDark": "#0A261B",
+    "danger": "#EF4444",
+    "fontHeading": "Montserrat",
+    "fontBody": "Be Vietnam Pro",
+    "logo": "assets/logo.png",
+    "hotline": "0365 036 006",
+    "source": "https://heybay.vn",
+    "bar": {
+      "enabled": true,
+      "tagline": "Săn vé rẻ, bay thật dễ · Hỗ trợ 0h–24h",
+      "right": "Zalo 0365 036 006",
+      "style": "zalo"
+    },
+    "bgOverlay": "neutral"
+  },
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "rate": "+10%",
+    "vocab": [
+      "HeyBay",
+      "Zalo",
+      "giao thừa",
+      "tháng Chạp",
+      "rằm tháng Giêng",
+      "cao điểm"
+    ]
+  },
+  "music": {
+    "file": "auto",
+    "volume": 0.5,
+    "duck": true,
+    "fadeOut": 1.5
+  },
+  "sfx": [
+    {
+      "scene": "s01",
+      "at": "stamp",
+      "file": "auto-thump",
+      "volume": 0.45
+    },
+    {
+      "scene": "s02",
+      "at": "chip",
+      "file": "auto-ding",
+      "volume": 0.35
+    },
+    {
+      "scene": "s03",
+      "at": "fact",
+      "file": "auto-chime",
+      "volume": 0.35
+    }
+  ],
+  "captions": {
+    "highlight": [
+      "Tết 2027",
+      "22/01",
+      "05/02",
+      "20/02",
+      "29 ngày",
+      "cả tháng",
+      "24 giờ",
+      "HeyBay",
+      "Zalo"
+    ]
+  },
+  "post": {
+    "caption": [
+      "Lịch bay Tết 2027: cao điểm từ 22/01 đến 20/02/2027, giao thừa thứ Sáu 05/02/2027 (tối 29 Tết).",
+      "Lưu lại để đặt vé không bị trễ nhé. Cần báo giá hôm nay: nhắn HeyBay.",
+      "Zalo/Hotline: 0365 036 006",
+      "",
+      "#HeyBay #VeMayBay #VeTet2027"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook-board",
+      "voice": "Lịch bay Tết hai không hai bảy. Lưu lại ngay để đặt vé không bị trễ.",
+      "captionOverrides": [
+        {
+          "say": "hai không hai bảy",
+          "show": "2027"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb11-trang-tri-tet.jpg",
+        "video": "assets/hb11-trang-tri-tet.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "kicker": "Lịch bay mùa cao điểm · Tết 2027",
+      "board": {
+        "head": [
+          "MỐC",
+          "NGÀY"
+        ],
+        "rows": [
+          [
+            "BẮT ĐẦU CAO ĐIỂM",
+            "22/01"
+          ],
+          [
+            "GIAO THỪA",
+            "05/02"
+          ],
+          [
+            "HẾT CAO ĐIỂM",
+            "20/02"
+          ]
+        ]
+      },
+      "stamp": {
+        "text": "LƯU LẠI NGAY",
+        "showAt": "Lưu lại"
+      }
+    },
+    {
+      "id": "s02",
+      "type": "route",
+      "voice": "Cao điểm bắt đầu từ rằm tháng Chạp, hai mươi hai tháng Một, và kéo dài cả tháng tới rằm tháng Giêng, hai mươi tháng Hai.",
+      "captionOverrides": [
+        {
+          "say": "hai mươi hai tháng Một",
+          "show": "22/01"
+        },
+        {
+          "say": "hai mươi tháng Hai",
+          "show": "20/02"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb04-cua-so-may-bay-2.jpg",
+        "video": "assets/hb04-cua-so-may-bay-2.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "title": "Cao điểm Tết 2027",
+      "labels": {
+        "start": "22/01",
+        "mid": "GIAO THỪA 05/02",
+        "end": "20/02"
+      },
+      "chip": {
+        "text": "CAO ĐIỂM CẢ THÁNG",
+        "showAt": "cả tháng"
+      },
+      "fly": {
+        "startAt": "",
+        "endAt": ""
+      }
+    },
+    {
+      "id": "s03",
+      "type": "myth-fact",
+      "voice": "Nhiều người nghĩ năm nào cũng có ba mươi Tết. Thực tế tháng Chạp năm nay chỉ có hai mươi chín ngày, giao thừa là thứ Sáu, năm tháng Hai.",
+      "captionOverrides": [
+        {
+          "say": "ba mươi Tết",
+          "show": "30 Tết"
+        },
+        {
+          "say": "hai mươi chín ngày",
+          "show": "29 ngày"
+        },
+        {
+          "say": "năm tháng Hai",
+          "show": "05/02"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb10-den-long-tet.jpg",
+        "video": "assets/hb10-den-long-tet.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "title": "Tết 2027\ncó ngày 30 Tết?",
+      "myth": {
+        "tag": "NHIỀU NGƯỜI NGHĨ",
+        "text": "Năm nào cũng có ngày 30 Tết",
+        "strikeAt": "Thực tế"
+      },
+      "fact": {
+        "tag": "THỰC TẾ",
+        "text": "Tháng Chạp chỉ có **29 ngày**: giao thừa thứ Sáu 05/02/2027",
+        "showAt": "hai mươi chín ngày"
+      }
+    },
+    {
+      "id": "s04",
+      "type": "rule",
+      "voice": "Mẹo nhỏ: chốt lịch nghỉ trước, rồi nhờ HeyBay giữ chỗ hai mươi bốn giờ để cả nhà cân nhắc.",
+      "captionOverrides": [
+        {
+          "say": "hai mươi bốn giờ",
+          "show": "24 giờ"
+        }
+      ],
+      "bg": {
+        "file": "assets/hb09-thuyen-co-viet-nam.jpg",
+        "video": "assets/hb09-thuyen-co-viet-nam.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "title": "Mẹo đặt vé Tết",
+      "tiles": [
+        {
+          "icon": "clock",
+          "text": "Chốt lịch",
+          "showAt": "chốt lịch nghỉ"
+        },
+        {
+          "icon": "check",
+          "text": "Giữ chỗ 24h",
+          "showAt": "giữ chỗ"
+        }
+      ],
+      "or": {
+        "text": "rồi",
+        "showAt": "rồi nhờ"
+      },
+      "result": {
+        "text": "= KHÔNG TRỄ VÉ",
+        "sub": "Giữ chỗ miễn phí, cả nhà cân nhắc",
+        "showAt": "cả nhà cân nhắc"
+      }
+    },
+    {
+      "id": "s05",
+      "type": "cta",
+      "voice": "Tết này anh chị bay ngày nào? Nhắn Zalo trên màn hình để HeyBay báo giá hôm nay nhé.",
+      "bg": {
+        "file": "assets/hb07-hoang-hon-nui-da-voi.jpg",
+        "video": "assets/hb07-hoang-hon-nui-da-voi.mp4",
+        "pos916": "50% 50%",
+        "pos169": "50% 50%",
+        "bw": false
+      },
+      "logo": "",
+      "sub": "Săn vé rẻ, bay thật dễ",
+      "question": "Tết này\nbay ngày nào?",
+      "button": {
+        "text": "Nhắn HeyBay đặt vé Tết",
+        "showAt": "Nhắn Zalo"
+      },
+      "hotline": {
+        "label": "ZALO / HOTLINE",
+        "number": "",
+        "showAt": "trên màn hình"
+      }
+    }
+  ],
+  "look": "film"
+}
